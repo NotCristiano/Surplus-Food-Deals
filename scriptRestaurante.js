@@ -20,7 +20,7 @@ function selectRestauranteShow() {
 
         //Introduzir as opções ao forms
         form.innerHTML = field + btnSubmit;
-        document.getElementById("show").append(form);
+        document.getElementById("show").innerHTML = form.outerHTML;
 
     }
     xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/restaurante/list");
@@ -36,24 +36,74 @@ function selectRestauranteAction() {
     id_Restaurante = form.elements["op"].value;
 
     //Mostrar qual o restaurante Escolhido (No Header por Exemplo)
-    document.getElementById("show").innerHTML = "Obtendo Resposta...";
+    document.getElementById("show").innerHTML = "";
 
     const xhttp = new XMLHttpRequest();
     xhttp.onload = function() {
-        let obJSON = JSON.parse(this.responseText);
-        if(obJSON.status === "ok"){
-            document.getElementById("show").innerHTML = "Restaurante escolhido é " + obJSON.result.nome;
+        let res = JSON.parse(this.responseText);
+        if(res.status === "ok"){
+            document.getElementById("show").innerHTML = "Restaurante escolhido é " + res.restaurante_set[id_Restaurante-1].nome  +" (ID)" + id_Restaurante;
         }
     }
-    xhttp.open("GET", "https://magno.di.uevora.pt/tweb/t1/restaurante/get/"+id_Restaurante);
+    xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/restaurante/list");
     xhttp.send();
 
 }
 
 function addOferta() {
-    //Adicionar uma oferta
-    //Necessário Nome, Foto, Descrição e Unidades
+    //Para adicionar uma oferta, têm que existir um restaurante selecionado
+    if (id_Restaurante !== -1) {
+        //Adicionar uma oferta
+        //Enviar Para - https://magno.di.uevora.pt/tweb/t1/oferta/insert (POST)
+        let form = document.createElement('form');
+        form.setAttribute('action', 'https://magno.di.uevora.pt/tweb/t1/oferta/insert');
+        form.setAttribute('method', 'POST');
+        form.setAttribute('id', 'ofertaForm');
 
-    //Enviar Para - https://magno.di.uevora.pt/tweb/t1/oferta/insert (POST)
+        //Necessário Id_Restaurante, Nome, Foto, Descrição e Unidades
+        let id = "<input type='hidden' name='restaurante_id' value=\"" + id_Restaurante + "\" />";
+
+        let nome = "<label for='nome'>Nome da Oferta:</label> <input type='text' name='nome'/> <br><br>";
+
+        let urlImg = "<label for='foto'>Url da Imagem da Oferta:</label> <input type='url' name='foto'/> <br><br>";
+
+        let descricao = "<label for='descricao'>Descrição da Oferta:</label> <input type='text' name='descricao'/> <br><br>";
+
+        let unidades = "<label for='unidades'>Unidades da Oferta:</label> <input type='number' name='unidades'/> <br><br>";
+
+        let submit = "<input type='submit' value='Submit'/>";
+
+        //Inserir no html
+        form.innerHTML = id + nome + urlImg + descricao + unidades + submit;
+        document.getElementById("show").innerHTML = form.outerHTML;
+
+        $("form").submit(function(event) {
+            event.preventDefault(); // Prevent the form from submitting via the browser
+            var form = $(this);
+            $.ajax({
+                type: "POST",
+                url: form.attr('action'),
+                data: form.serialize(),
+                success: function(data){
+                    console.log('POST was successful.');
+
+                    if (data.status === "ok") {
+                        document.getElementById("show").innerHTML = "Foi submetida a oferta com sucesso!";
+                    }
+                    else{
+                        document.getElementById("show").innerHTML = "A oferta não foi submetida (" + data.status +")";
+                    }
+
+                },
+                error: function(data){
+                    console.log('An error occurred.');
+                    console.log(data);
+                },
+            });
+        });
+
+    } else{
+        document.getElementById("show").innerHTML = "Nenhum restaurante selecionado";
+    }
 
 }

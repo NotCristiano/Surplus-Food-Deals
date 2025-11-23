@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="scriptRestaurante.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
 </head>
 <body>
 <header>
@@ -17,9 +18,10 @@
     <button onclick="window.location.href = 'admin.html'" id="adminPag" class="headerBtn">Administrador</button>
     <h2> Opções</h2>
     <button onclick="selectRestauranteShow()" class="restauranteOp">Selecionar Restaurante</button>
-    <button onclick="" class="restauranteOp">Adicionar Oferta</button>
+    <button onclick="addOferta()" class="restauranteOp">Adicionar Oferta</button>
 </header>
     <div id="show"></div>
 
+<iframe id="invisible" name="invisible" style="display:none;"></iframe>
 </body>
 </html>
