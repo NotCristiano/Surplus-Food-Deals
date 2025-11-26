@@ -2,25 +2,25 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <title>Salvar Comida – v1.0 web (Restaurante)</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link href="style.css" rel="stylesheet">
     <script src="scriptRestaurante.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
 </head>
 <body>
 <header>
     <h1> Salvar Comida</h1>
-    <button onclick="window.location.href = 'client.html'" id="clientePag" class="headerBtn">Cliente</button>
-    <button onclick="window.location.href = 'restaurante.html'" id="selectedPag" class="headerBtn">Restaurante</button>
-    <button onclick="window.location.href = 'admin.html'" id="adminPag" class="headerBtn">Administrador</button>
+    <button class="headerBtn" id="clientePag" onclick="window.location.href = 'client.html'">Cliente</button>
+    <button class="headerBtn" id="selectedPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
+    <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
     <h2> Opções</h2>
-    <button onclick="selectRestauranteShow()" class="restauranteOp">Selecionar Restaurante</button>
-    <button onclick="addOferta()" class="restauranteOp">Adicionar Oferta</button>
+    <button class="restauranteOp" onclick="selectRestauranteShow()">Selecionar Restaurante</button>
+    <button class="restauranteOp" onclick="addOferta()">Adicionar Oferta</button>
 </header>
-    <div id="show"></div>
+<div id="show"></div>
 
 <iframe id="invisible" name="invisible" style="display:none;"></iframe>
 </body>
