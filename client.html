@@ -8,6 +8,7 @@
 
     <link href="style.css" rel="stylesheet">
     <script src="scriptClient.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
 </head>
 <body>
 <header>
@@ -16,15 +17,12 @@
     <button class="headerBtn" id="resPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
     <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
     <h2> Opções</h2>
-    <button class="clientOp" onclick="">Selecionar Cliente</button>
-    <button class="clientOp" onclick="">Listar Ofertas</button>
-    <button class="clientOp" onclick="">Listar Restaurantes</button>
-    <button class="clientOp" onclick="">Procurar Restaurante por Nome</button>
-    <button class="clientOp" onclick="">Procurar Restaurante por Morada</button>
-    <button class="clientOp" onclick="">Procurar Oferta por Nome da Refeição</button>
-    <button class="clientOp" onclick="">Adicionar Oferta por Restaurante</button>
+    <button class="clientOp" onclick="selectClienteShow()">Selecionar Cliente</button>
+    <button class="clientOp" onclick="listarOfertas()">Listar Ofertas</button>
+    <button class="clientOp" onclick="listarRestaurantes()">Listar Restaurantes</button>
 
 </header>
 
+<div id="show"></div>
 </body>
 </html>
