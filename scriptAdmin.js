@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function listarRestaurantes() {
     option = "restaurante";
 
-    fetchData("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
         restaurantesAdmin = dados.restaurante_set;
         ativarFiltro()
         mostrarRestaurantes(restaurantesAdmin);
@@ -36,7 +36,7 @@ function listarRestaurantes() {
 function listarClientes() {
     option = "cliente";
 
-    fetchData("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
         clientesAdmin = dados.cliente_set;
         ativarFiltro()
         mostrarClientes(clientesAdmin);
@@ -46,7 +46,7 @@ function listarClientes() {
 function listarOfertas() {
     option = "oferta";
 
-    fetchData("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
         ofertasAdmin = dados.oferta_set;
         ativarFiltro()
         mostrarOfertas(ofertasAdmin);
@@ -96,7 +96,7 @@ function mostrarOfertas(lista) {
         }
 
         if (!oferta.nomeRestaurante) {
-            fetchData("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
+            fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
                 oferta.nomeRestaurante = (dados.result.nome || "");
                 aux();
             }, "GET")

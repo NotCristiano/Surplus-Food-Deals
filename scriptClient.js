@@ -2,38 +2,31 @@
 let id_Cliente = -1;
 //Lista de Ofertas e Restaurantes
 let clientesL = [];
-let ofertasL= [];
-let restaurantesL= [];
+let ofertasL = [];
+let restaurantesL = [];
 //Qual lista foi selecionada
 let listaSelect = "";
 
 
-//Slecionar um cliente
+// Selecionar um cliente
 function selectClienteShow() {
 
-    // Mostrar os clientes existentes
-    const xhttp = new XMLHttpRequest();
-    xhttp.onload = function () {
-        let data = JSON.parse(xhttp.responseText);
-        clientesL = data.cliente_set;
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
+        clientesL = dados.cliente_set;
         let form = document.createElement('form');
         form.setAttribute('id', 'selectRes');
         let field = '';
 
         // Opções de Seleção de um cliente
         let btnSubmit = "<button onclick='selectClienteAction()'>Selecionar Cliente</button>";
-        Object.keys(data.cliente_set).forEach(key => {
-            field = field + "<input type='radio' name='op' value=\'" + data.cliente_set[key].cliente_id + "\' > "+ "Nome do Cliente: "+ data.cliente_set[key].nome +" Username: " +data.cliente_set[key].username +"<br>";
+        Object.keys(dados.cliente_set).forEach(key => {
+            field = field + "<input type='radio' name='op' value=\'" + dados.cliente_set[key].cliente_id + "\' > " + "Nome do Cliente: " + dados.cliente_set[key].nome + " Username: " + dados.cliente_set[key].username + "<br>";
         })
 
         // Introduzir as opções ao forms
         form.innerHTML = field + btnSubmit;
         document.getElementById("show").innerHTML = form.outerHTML;
-
-    }
-    xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/cliente/list");
-    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("page=1.9");
+    }, "POST", "page=1.9");
 }
 
 // Ação de Seleção de um Cliente
@@ -49,10 +42,10 @@ function selectClienteAction() {
 
 }
 
-//Listar Restaurantes (Dentro permitir filtros)
+// Listar Restaurantes (Dentro permitir filtros)
 function listarRestaurantes() {
     var xhttp = new XMLHttpRequest();
-    xhttp.onload = function() {
+    xhttp.onload = function () {
         if (this.readyState === 4 && this.status === 200) {
             let res = JSON.parse(this.responseText);
             if (res.status === "ok") {
@@ -62,8 +55,8 @@ function listarRestaurantes() {
                 addFiltro();
                 showRestaurantes(restaurantesL);
             }//Como as listas do prof estão a viajar
-                //Usar o bypass por agora
-            else{
+            //Usar o bypass por agora
+            else {
                 listaSelect = "restaurantes";
                 restaurantesL = res.restaurante_set;
                 //Mostrar os Restaurantes Disponíveis
@@ -80,7 +73,7 @@ function listarRestaurantes() {
 //Listar Ofertas (Permitir Filtros e Reserva de ofertas!)
 function listarOfertas() {
     var xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function() {
+    xhttp.onreadystatechange = function () {
         if (this.readyState === 4 && this.status === 200) {
             let res = JSON.parse(this.responseText);
             console.log(res);
@@ -91,9 +84,9 @@ function listarOfertas() {
                 addFiltro();
                 showOfertas(ofertasL);
             }
-            //Como as listas do prof estão a viajar
-                //Usar o bypass
-            else{
+                //Como as listas do prof estão a viajar
+            //Usar o bypass
+            else {
                 listaSelect = "ofertas";
                 ofertasL = res.oferta_set;
                 //Mostrar as ofertas disponíveis
@@ -114,7 +107,7 @@ function addFiltro() {
     if (listaSelect === "restaurantes") {
         info.innerHTML = "Pesquisar Restaurantes: ";
         filtro.setAttribute("placeholder", "Por Nome ou Morada...");
-    }else{
+    } else {
         info.innerHTML = "Pesquisar Ofertas: ";
         filtro.setAttribute("placeholder", "Por Nome ou ID do Restaurante...");
     }
@@ -135,7 +128,7 @@ function showRestaurantes(restaurantes) {
         lista = document.createElement("div");
         lista.setAttribute("id", "lista");
         document.getElementById("show").appendChild(lista);
-    }else{
+    } else {
         lista = document.getElementById("lista");
         lista.innerHTML = "";
     }
@@ -155,7 +148,7 @@ function showOfertas(ofertas) {
         lista = document.createElement("div");
         lista.setAttribute("id", "lista");
         document.getElementById("show").appendChild(lista);
-    }else{
+    } else {
         lista = document.getElementById("lista");
         lista.innerHTML = "";
     }
@@ -170,23 +163,24 @@ function showOfertas(ofertas) {
         const slider = document.createElement("input");
         slider.setAttribute("type", "range");
         slider.setAttribute("min", "1");
-        slider.setAttribute("max", oferta.unidades-1);
+        slider.setAttribute("max", oferta.unidades - 1);
         slider.setAttribute("id", "slider");
         const div = document.createElement("div");
         div.setAttribute("id", "sliderContent");
-        div.innerHTML = "Quantidade de Unidades para Reservar: "+ slider.value;
+        div.innerHTML = "Quantidade de Unidades para Reservar: " + slider.value;
         //Adicionar a reserva
         const button = document.createElement("button");
-        let ofertaN = "\'"+ oferta.nome +"\'";
-        button.setAttribute("onclick", "reservarOferta("+oferta.oferta_id+","+slider.value+","+ofertaN+")");
+        let ofertaN = "\'" + oferta.nome + "\'";
+        button.setAttribute("onclick", "reservarOferta(" + oferta.oferta_id + "," + slider.value + "," + ofertaN + ")");
         button.innerHTML = "Reservar";
         //Quando é atualizado o valor do slider
         slider.oninput = function () {
-            div.innerHTML = "Quantidade de Unidades para Reservar: "+ slider.value
-            button.setAttribute("onclick", "reservarOferta("+oferta.oferta_id+","+slider.value+","+ofertaN+")");};
+            div.innerHTML = "Quantidade de Unidades para Reservar: " + slider.value
+            button.setAttribute("onclick", "reservarOferta(" + oferta.oferta_id + "," + slider.value + "," + ofertaN + ")");
+        };
 
 
-        item.innerHTML = `<h3>${oferta.nome}</h3> <img class="PratoFoto" src="`+oferta.foto +`" alt="Foto do Prato"> <p>ID Oferta: ${oferta.oferta_id}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
+        item.innerHTML = `<h3>${oferta.nome}</h3> <img class="PratoFoto" src="` + oferta.foto + `" alt="Foto do Prato"> <p>ID Oferta: ${oferta.oferta_id}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
         item.appendChild(div);
         item.appendChild(slider);
 
@@ -198,25 +192,23 @@ function showOfertas(ofertas) {
 
 //Reservar Oferta
 function reservarOferta(oferta_id, unidades, nome) {
-    if(id_Cliente !== -1){
+    if (id_Cliente !== -1) {
         var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function() {
+        xhttp.onreadystatechange = function () {
             if (this.readyState === 4 && this.status === 200) {
                 let res = JSON.parse(this.responseText);
-                console.log("reservarOferta("+oferta_id+","+unidades+","+nome+")");
+                console.log("reservarOferta(" + oferta_id + "," + unidades + "," + nome + ")");
                 if (res.status === "ok") {
-                    document.getElementById("show").innerHTML = "A oferta para "+unidades+" do prato "+nome+"  foi reservada com sucesso!";
-                }
-                else{
-                    alert("Ocorreu um erro! (" +res.status +")");
+                    document.getElementById("show").innerHTML = "A oferta para " + unidades + " do prato " + nome + "  foi reservada com sucesso!";
+                } else {
+                    alert("Ocorreu um erro! (" + res.status + ")");
                 }
             }
         };
         xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/oferta/reserve", true);
         xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhttp.send("oferta_id="+oferta_id+"&unidades="+unidades+"&cliente_id="+id_Cliente);
-    }
-    else {
+        xhttp.send("oferta_id=" + oferta_id + "&unidades=" + unidades + "&cliente_id=" + id_Cliente);
+    } else {
         alert("Selecione um Cliente antes de Reservar.")
     }
 

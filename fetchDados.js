@@ -2,10 +2,11 @@
 // https://www.w3schools.com/js/js_callback.asp#:~:text=JavaScript%20Callbacks,-A
 // Desta forma fazemos o fetch do JSON modular e global com JQuery
 
-function fetchData(url, callback, method = "POST") {
+function fetchDados(url, callback, method = "POST", data = null) {
     $.ajax({
         url: url,
         type: method,
+        data: data,
         dataType: "json",
         success: function (dados) {
             callback(dados);
