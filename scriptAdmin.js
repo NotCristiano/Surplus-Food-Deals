@@ -26,57 +26,30 @@ document.addEventListener("DOMContentLoaded", function () {
 function listarRestaurantes() {
     option = "restaurante";
 
-    $.ajax({
-        url: "https://magno.di.uevora.pt/tweb/t1/restaurante/list",
-        type: "POST",
-        dataType: "json",
-        success: function (dados) {
-            restaurantesAdmin = dados.restaurante_set;
-            ativarFiltro();
-            mostrarRestaurantes(restaurantesAdmin);
-        },
-        error: function (xhr, status, error) {
-            // Se houver erros
-            console.error("ERRO CARREGAR REST. LISTA ADMIN: " + error);
-        }
+    fetchData("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
+        restaurantesAdmin = dados.restaurante_set;
+        ativarFiltro()
+        mostrarRestaurantes(restaurantesAdmin);
     });
 }
 
 function listarClientes() {
     option = "cliente";
 
-    $.ajax({
-        url: "https://magno.di.uevora.pt/tweb/t1/cliente/list",
-        type: "POST",
-        dataType: "json",
-        success: function (dados) {
-            clientesAdmin = dados.cliente_set;
-            ativarFiltro()
-            mostrarClientes(clientesAdmin);
-        },
-        error: function (xhr, status, error) {
-            // Se houver erros
-            console.error("ERRO CARREGAR CLIENTE LISTA ADMIN: " + erro);
-        }
+    fetchData("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
+        clientesAdmin = dados.cliente_set;
+        ativarFiltro()
+        mostrarClientes(clientesAdmin);
     });
 }
 
 function listarOfertas() {
     option = "oferta";
 
-    $.ajax({
-        url: "https://magno.di.uevora.pt/tweb/t1/oferta/list",
-        type: "POST",
-        dataType: "json",
-        success: function (dados) {
-            ofertasAdmin = dados.oferta_set;
-            ativarFiltro()
-            mostrarOfertas(ofertasAdmin);
-        },
-        error: function (xhr, status, error) {
-            // Se houver erros
-            console.error("ERRO CARREGAR OFERTAS LISTA ADMIN: " + erro);
-        }
+    fetchData("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
+        ofertasAdmin = dados.oferta_set;
+        ativarFiltro()
+        mostrarOfertas(ofertasAdmin);
     });
 }
 
@@ -105,16 +78,31 @@ function mostrarClientes(lista) {
     });
 }
 
+// Para não repetir código vou criar uma função auxiliar numa constante, se não fizer assim o código fica a esperar por ele mesmo
+// Não funciona se tirar o código do aux para fora T-T
+// OMG TINHA O AUX EM BAIXO E ISTO N FUNCIONAVA
 function mostrarOfertas(lista) {
     const container = document.getElementById("list-container");
     container.innerHTML = "";
 
     lista.forEach(oferta => {
-        const item = document.createElement("div");
-        item.className = "item-oferta";
 
-        item.innerHTML = `<h3>${oferta.nome}</h3> <p>ID Oferta: ${oferta.oferta_id}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
-        container.appendChild(item);
+        const aux = () => {
+            const item = document.createElement("div");
+            item.className = "item-oferta";
+
+            item.innerHTML = `<h3>${oferta.nome}</h3> <p>ID Oferta: ${oferta.oferta_id}</p> <p>${oferta.nomeRestaurante}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
+            container.appendChild(item);
+        }
+
+        if (!oferta.nomeRestaurante) {
+            fetchData("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
+                oferta.nomeRestaurante = (dados.result.nome || "");
+                aux();
+            }, "GET")
+        } else {
+            aux();
+        }
     });
 }
 
@@ -143,7 +131,8 @@ function aplicarFiltro(filtroInput) {
             const nome = (o.nome || "").toLowerCase();
             const idOferta = String(o.oferta_id || "");
             const idRest = String(o.restaurante_id || "");
-            return nome.includes(texto) || idOferta.includes(texto) || idRest.includes(texto);
+            const nomeRest = (o.nomeRestaurante || "").toLowerCase();
+            return nome.includes(texto) || idOferta.includes(texto) || idRest.includes(texto) || nomeRest.includes(texto);
         });
         mostrarOfertas(listaFiltrada);
     }
