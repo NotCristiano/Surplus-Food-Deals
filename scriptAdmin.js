@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Quando clica num dos 3 buttons
     if (btnLoadRestaurants) btnLoadRestaurants.addEventListener("click", listarRestaurantes);
     if (btnLoadClients) btnLoadClients.addEventListener("click", listarClientes);
-    if (btnLoadOfertas) btnLoadOfertas.addEventListener("click", listarOffers);
+    if (btnLoadOfertas) btnLoadOfertas.addEventListener("click", listarOfertas);
 
     // Quando altera o valor do filtro
     if (filterInput) {
@@ -26,61 +26,58 @@ document.addEventListener("DOMContentLoaded", function () {
 function listarRestaurantes() {
     option = "restaurante";
 
-    fetch("https://magno.di.uevora.pt/tweb/t1/restaurante/list")
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("ERRO: " + response.statusText);
-            }
-            return response.json(); // Transformar em JSON
-        })
-        .then(dados => {
+    $.ajax({
+        url: "https://magno.di.uevora.pt/tweb/t1/restaurante/list",
+        type: "POST",
+        dataType: "json",
+        success: function (dados) {
             restaurantesAdmin = dados.restaurante_set;
-            ativarFiltro()
+            ativarFiltro();
             mostrarRestaurantes(restaurantesAdmin);
-        })
-        .catch(erro => {
-            console.error("ERRO CARREGAR REST. LISTA ADMIN: " + erro);
-        });
+        },
+        error: function (xhr, status, error) {
+            // Se houver erros
+            console.error("ERRO CARREGAR REST. LISTA ADMIN: " + error);
+        }
+    });
 }
 
 function listarClientes() {
     option = "cliente";
 
-    fetch("https://magno.di.uevora.pt/tweb/t1/cliente/list")
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("ERRO: " + response.statusText);
-            }
-            return response.json(); // Transformar em JSON
-        })
-        .then(dados => {
+    $.ajax({
+        url: "https://magno.di.uevora.pt/tweb/t1/cliente/list",
+        type: "POST",
+        dataType: "json",
+        success: function (dados) {
             clientesAdmin = dados.cliente_set;
             ativarFiltro()
             mostrarClientes(clientesAdmin);
-        })
-        .catch(erro => {
+        },
+        error: function (xhr, status, error) {
+            // Se houver erros
             console.error("ERRO CARREGAR CLIENTE LISTA ADMIN: " + erro);
-        });
+        }
+    });
 }
 
-function listarOffers() {
+function listarOfertas() {
     option = "oferta";
 
-    fetch("https://magno.di.uevora.pt/tweb/t1/oferta/list")
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("ERRO: " + response.statusText);
-            }
-            return response.json(); // Transformar em JSON
-        })
-        .then(dados => {
+    $.ajax({
+        url: "https://magno.di.uevora.pt/tweb/t1/oferta/list",
+        type: "POST",
+        dataType: "json",
+        success: function (dados) {
             ofertasAdmin = dados.oferta_set;
             ativarFiltro()
             mostrarOfertas(ofertasAdmin);
-        })
-        .catch(erro => {
+        },
+        error: function (xhr, status, error) {
+            // Se houver erros
             console.error("ERRO CARREGAR OFERTAS LISTA ADMIN: " + erro);
-        });
+        }
+    });
 }
 
 function mostrarRestaurantes(lista) {
