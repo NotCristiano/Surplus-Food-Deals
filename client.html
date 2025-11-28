@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Salvar Comida – v1.0 web (Cliente)</title>
 
@@ -12,17 +12,22 @@
 </head>
 <body>
 <header>
-    <h1> Salvar Comida</h1>
-    <button class="headerBtn" id="selectedPag" onclick="window.location.href = 'client.html'">Cliente</button>
-    <button class="headerBtn" id="resPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
-    <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
-    <h2> Opções</h2>
-    <button class="clientOp" onclick="selectClienteShow()">Selecionar Cliente</button>
-    <button class="clientOp" onclick="listarOfertas()">Listar Ofertas</button>
-    <button class="clientOp" onclick="listarRestaurantes()">Listar Restaurantes</button>
-
+    <img alt="Simbolo da UE" src = "imagens/logo_horizontal.png" id="UEHeader">
+    <h1> Salvar Comida
+        <button class="headerBtn" id="selectedPag" onclick="window.location.href = 'client.html'">Cliente</button>
+        <button class="headerBtn" id="resPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
+        <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
+    </h1>
 </header>
+<h2> Opções
+    <p id="ClienteAtual"></p>
+</h2>
+<button class="clientOp" onclick="selectClienteShow()">Selecionar Cliente</button>
+<button class="clientOp" onclick="listarOfertas()">Listar Ofertas</button>
+<button class="clientOp" onclick="listarRestaurantes()">Listar Restaurantes</button>
 
 <div id="show"></div>
+
+
 </body>
 </html>

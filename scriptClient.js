@@ -45,6 +45,7 @@ function selectClienteAction() {
 
     // Mostrar qual o cliente Escolhido (No Header por Exemplo)
     document.getElementById("show").innerHTML = "Cliente escolhido é " + clientesL[id_Cliente - 9001].nome + " (ID)" + id_Cliente;
+    document.getElementById("ClienteAtual").innerHTML = "Cliente Selecionado ID " + id_Cliente;
 
 }
 
@@ -185,7 +186,7 @@ function showOfertas(ofertas) {
             button.setAttribute("onclick", "reservarOferta("+oferta.oferta_id+","+slider.value+","+ofertaN+")");};
 
 
-        item.innerHTML = `<h3>${oferta.nome}</h3> <p>ID Oferta: ${oferta.oferta_id}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
+        item.innerHTML = `<h3>${oferta.nome}</h3> <img class="PratoFoto" src="`+oferta.foto +`" alt="Foto do Prato"> <p>ID Oferta: ${oferta.oferta_id}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
         item.appendChild(div);
         item.appendChild(slider);
 
