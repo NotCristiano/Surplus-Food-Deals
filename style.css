@@ -193,3 +193,8 @@ h2{
 .clientOp:hover{
     background-color: dimgrey;
 }
+
+#RestauranteAtual{
+    margin: 0;
+    float: right;
+}

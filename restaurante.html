@@ -9,6 +9,7 @@
     <link href="style.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
     <script src="scriptRestaurante.js"></script>
+    <script src="fetchDados.js"></script>
 </head>
 <body>
 <header>
@@ -19,8 +20,10 @@
         <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
     </h1>
 </header>
-<h2> Opções</h2>
-<button class="restauranteOp" onclick="selectRestauranteShow()">Selecionar Restaurante</button>
+<h2> Opções
+    <p id="RestauranteAtual"> Nenhum Restaurante Selecionado</p>
+</h2>
+<button class="restauranteOp" onclick="selectRestauranteShow(0,0)">Selecionar Restaurante</button>
 <button class="restauranteOp" onclick="addOferta()">Adicionar Oferta</button>
 <div id="show"></div>
 </body>

@@ -1,11 +1,11 @@
 let id_Restaurante = -1;
 
-function selectRestauranteShow() {
+function selectRestauranteShow(pageAction,currentPage) {
 
+    currentPage = pageAction+currentPage;
     // Mostrar os restaurantes existentes
-    const xhttp = new XMLHttpRequest();
-    xhttp.onload = function () {
-        let obJSON = JSON.parse(xhttp.responseText);
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
+        let obJSON = dados;
 
         let form = document.createElement('form');
         form.setAttribute('id', 'selectRes');
@@ -21,9 +21,19 @@ function selectRestauranteShow() {
         form.innerHTML = field + btnSubmit;
         document.getElementById("show").innerHTML = form.outerHTML;
 
-    }
-    xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/restaurante/list");
-    xhttp.send();
+        //Introduzir botões de Páginas
+        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+        if(currentPage !== 0){
+            opPag = opPag + '<button onClick="selectRestauranteShow(-1,'+ currentPage+')"> <- Go Back</button>';
+        }
+        if(currentPage !== dados.last_page){
+            opPag = opPag + '<button onClick="selectRestauranteShow(1,'+ currentPage+')"> Next Page -></button>';
+        }
+        let div = document.createElement('div');
+        div.innerHTML = opPag;
+        document.getElementById("show").appendChild(div);
+
+    }, "POST", "page="+currentPage);
 }
 
 // Ação de Seleção de um Restaurante
@@ -35,16 +45,8 @@ function selectRestauranteAction() {
 
     // Mostrar qual o restaurante Escolhido (No Header por Exemplo)
     document.getElementById("show").innerHTML = "";
-
-    const xhttp = new XMLHttpRequest();
-    xhttp.onload = function () {
-        let res = JSON.parse(this.responseText);
-        if (res.status === "ok") {
-            document.getElementById("show").innerHTML = "Restaurante escolhido é " + res.restaurante_set[id_Restaurante - 1].nome + " (ID)" + id_Restaurante;
-        }
-    }
-    xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/restaurante/list");
-    xhttp.send();
+    document.getElementById("show").innerHTML = "Restaurante escolhido é (ID) " + id_Restaurante;
+    document.getElementById("RestauranteAtual").innerHTML = "Cliente Selecionado ID " + id_Restaurante;
 }
 
 function addOferta() {

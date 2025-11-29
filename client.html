@@ -6,7 +6,7 @@
 
     <title>Salvar Comida – v1.0 web (Cliente)</title>
 
-    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
     <script src="fetchDados.js"></script>
     <script src="scriptClient.js"></script>
@@ -21,11 +21,11 @@
     </h1>
 </header>
 <h2> Opções
-    <p id="ClienteAtual"></p>
+    <p id="ClienteAtual">Nenhum Cliente Selecionado</p>
 </h2>
-<button class="clientOp" onclick="selectClienteShow()">Selecionar Cliente</button>
-<button class="clientOp" onclick="listarOfertas()">Listar Ofertas</button>
-<button class="clientOp" onclick="listarRestaurantes()">Listar Restaurantes</button>
+<button class="clientOp" onclick="selectClienteShow(0, 0)">Selecionar Cliente</button>
+<button class="clientOp" onclick="listarOfertas(0,0)">Listar Ofertas</button>
+<button class="clientOp" onclick="listarRestaurantes(0,0)">Listar Restaurantes</button>
 
 <div id="show"></div>
 

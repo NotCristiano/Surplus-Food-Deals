@@ -6,51 +6,83 @@ let ofertasAdmin = [];
 let option = "";
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    const btnLoadRestaurants = document.getElementById("btn-load-restaurants")
-    const btnLoadClients = document.getElementById("btn-load-clients")
-    const btnLoadOfertas = document.getElementById("btn-load-offers")
     const filterInput = document.getElementById("filter-input");
-
-    // Quando clica num dos 3 buttons
-    if (btnLoadRestaurants) btnLoadRestaurants.addEventListener("click", listarRestaurantes);
-    if (btnLoadClients) btnLoadClients.addEventListener("click", listarClientes);
-    if (btnLoadOfertas) btnLoadOfertas.addEventListener("click", listarOfertas);
-
     // Quando altera o valor do filtro
     if (filterInput) {
         filterInput.addEventListener("keyup", aplicarFiltro);
     }
 });
 
-function listarRestaurantes() {
+function listarRestaurantes(pageAction, currentPage) {
     option = "restaurante";
 
+    currentPage = pageAction+currentPage;
     fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
         restaurantesAdmin = dados.restaurante_set;
         ativarFiltro()
         mostrarRestaurantes(restaurantesAdmin);
-    });
+
+        //Introduzir botões de Páginas
+        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+        if(currentPage !== 0){
+            opPag = opPag + '<button onClick="listarRestaurantes(-1,'+ currentPage+')"> <- Go Back</button>';
+        }
+        if(currentPage !== dados.last_page){
+            opPag = opPag + '<button onClick="listarRestaurantes(1,'+ currentPage+')"> Next Page -></button>';
+        }
+        let div = document.createElement('div');
+        div.innerHTML = opPag;
+        document.getElementById("list-container").appendChild(div);
+
+    }, "POST", "page=" + currentPage);
 }
 
-function listarClientes() {
+function listarClientes(pageAction, currentPage) {
     option = "cliente";
 
+    currentPage = pageAction+currentPage;
     fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
         clientesAdmin = dados.cliente_set;
         ativarFiltro()
         mostrarClientes(clientesAdmin);
-    });
+
+        //Introduzir botões de Páginas
+        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+        if(currentPage !== 0){
+            opPag = opPag + '<button onClick="listarClientes(-1,'+ currentPage+')"> <- Go Back</button>';
+        }
+        if(currentPage !== dados.last_page){
+            opPag = opPag + '<button onClick="listarClientes(1,'+ currentPage+')"> Next Page -></button>';
+        }
+        let div = document.createElement('div');
+        div.innerHTML = opPag;
+        document.getElementById("list-container").appendChild(div);
+
+    }, "POST", "page=" + currentPage);
 }
 
-function listarOfertas() {
+function listarOfertas(pageAction, currentPage) {
     option = "oferta";
 
+    currentPage = pageAction+currentPage;
     fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
         ofertasAdmin = dados.oferta_set;
         ativarFiltro()
         mostrarOfertas(ofertasAdmin);
-    });
+
+        //Introduzir botões de Páginas
+        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+        if(currentPage !== 0){
+            opPag = opPag + '<button onClick="listarOfertas(-1,'+ currentPage+')"> <- Go Back</button>';
+        }
+        if(currentPage !== dados.last_page){
+            opPag = opPag + '<button onClick="listarOfertas(1,'+ currentPage+')"> Next Page -></button>';
+        }
+        let div = document.createElement('div');
+        div.innerHTML = opPag;
+        document.getElementById("list-container").appendChild(div);
+
+    }, "POST", "page=" + currentPage);
 }
 
 function mostrarRestaurantes(lista) {

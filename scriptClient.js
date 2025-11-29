@@ -9,10 +9,13 @@ let listaSelect = "";
 
 
 // Selecionar um cliente
-function selectClienteShow() {
+function selectClienteShow(pageAction, currentPage) {
 
+    currentPage = pageAction+currentPage;
     fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
         clientesL = dados.cliente_set;
+        console.log(dados);
+        currentPage = dados.page;
         let form = document.createElement('form');
         form.setAttribute('id', 'selectRes');
         let field = '';
@@ -25,8 +28,17 @@ function selectClienteShow() {
 
         // Introduzir as opções ao forms
         form.innerHTML = field + btnSubmit;
-        document.getElementById("show").innerHTML = form.outerHTML;
-    }, "POST", "page=1.9");
+        //Introduzir botões de Páginas
+        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+        if(currentPage !== 0){
+            opPag = opPag + '<button onClick="selectClienteShow(-1,'+ currentPage+')"> <- Go Back</button>';
+        }
+        if(currentPage !== dados.last_page){
+            opPag = opPag + '<button onClick="selectClienteShow(1,'+ currentPage+')"> Next Page -></button>';
+        }
+
+        document.getElementById("show").innerHTML = form.outerHTML + opPag;
+    }, "POST", "page=" + currentPage);
 }
 
 // Ação de Seleção de um Cliente
@@ -43,61 +55,57 @@ function selectClienteAction() {
 }
 
 // Listar Restaurantes (Dentro permitir filtros)
-function listarRestaurantes() {
-    var xhttp = new XMLHttpRequest();
-    xhttp.onload = function () {
-        if (this.readyState === 4 && this.status === 200) {
-            let res = JSON.parse(this.responseText);
-            if (res.status === "ok") {
+function listarRestaurantes(pageAction, currentPage) {
+    currentPage = pageAction+currentPage;
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
+        
                 listaSelect = "restaurantes";
-                restaurantesL = res.restaurante_set;
+                restaurantesL = dados.restaurante_set;
                 //Mostrar os Restaurantes Disponíveis
                 addFiltro();
                 showRestaurantes(restaurantesL);
-            }//Como as listas do prof estão a viajar
-            //Usar o bypass por agora
-            else {
-                listaSelect = "restaurantes";
-                restaurantesL = res.restaurante_set;
-                //Mostrar os Restaurantes Disponíveis
-                addFiltro();
-                showRestaurantes(restaurantesL);
-            }
-        }
-    };
-    xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/restaurante/list", true);
-    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("page=1.9");
+                
+                //Introduzir botões de Páginas
+                let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+                if(currentPage !== 0){
+                    opPag = opPag + '<button onClick="listarRestaurantes(-1,'+ currentPage+')"> <- Go Back</button>';
+                }
+                if(currentPage !== dados.last_page){
+                    opPag = opPag + '<button onClick="listarRestaurantes(1,'+ currentPage+')"> Next Page -></button>';
+                }
+                let div = document.createElement('div');
+                div.innerHTML = opPag;
+                document.getElementById("show").appendChild(div);
+            
+            
+    }, "POST", "page=" + currentPage);
 }
 
 //Listar Ofertas (Permitir Filtros e Reserva de ofertas!)
-function listarOfertas() {
-    var xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function () {
-        if (this.readyState === 4 && this.status === 200) {
-            let res = JSON.parse(this.responseText);
-            console.log(res);
-            if (res.status === "ok") {
+function listarOfertas(pageAction, currentPage) {
+    currentPage = pageAction+currentPage;
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
+    
                 listaSelect = "ofertas";
-                ofertasL = res.oferta_set;
+                ofertasL = dados.oferta_set;
                 //Mostrar as ofertas disponíveis
                 addFiltro();
                 showOfertas(ofertasL);
-            }
-                //Como as listas do prof estão a viajar
-            //Usar o bypass
-            else {
-                listaSelect = "ofertas";
-                ofertasL = res.oferta_set;
-                //Mostrar as ofertas disponíveis
-                addFiltro();
-                showOfertas(ofertasL);
-            }
+
+        //Introduzir botões de Páginas
+        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
+        if(currentPage !== 0){
+            opPag = opPag + '<button onClick="listarOfertas(-1,'+ currentPage+')"> <- Go Back</button>';
         }
-    };
-    xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/oferta/list", true);
-    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhttp.send("page=1.9");
+        if(currentPage !== dados.last_page){
+            opPag = opPag + '<button onClick="listarOfertas(1,'+ currentPage+')"> Next Page -></button>';
+        }
+        let div = document.createElement('div');
+        div.innerHTML = opPag;
+        document.getElementById("show").appendChild(div);
+                
+    }, "POST", "page=" + currentPage);
+            
 }
 
 function addFiltro() {
@@ -148,7 +156,8 @@ function showOfertas(ofertas) {
         lista = document.createElement("div");
         lista.setAttribute("id", "lista");
         document.getElementById("show").appendChild(lista);
-    } else {
+    } 
+    else {
         lista = document.getElementById("lista");
         lista.innerHTML = "";
     }
@@ -163,8 +172,9 @@ function showOfertas(ofertas) {
         const slider = document.createElement("input");
         slider.setAttribute("type", "range");
         slider.setAttribute("min", "1");
-        slider.setAttribute("max", oferta.unidades - 1);
+        slider.setAttribute("max", oferta.unidades);
         slider.setAttribute("id", "slider");
+        //Informação de quantos itens estão selecionados
         const div = document.createElement("div");
         div.setAttribute("id", "sliderContent");
         div.innerHTML = "Quantidade de Unidades para Reservar: " + slider.value;
@@ -179,13 +189,24 @@ function showOfertas(ofertas) {
             button.setAttribute("onclick", "reservarOferta(" + oferta.oferta_id + "," + slider.value + "," + ofertaN + ")");
         };
 
+        const aux = () => {
+            
+            item.innerHTML = `<h3>${oferta.nome}</h3> <img class="PratoFoto" src="`+ oferta.foto + `" alt="Foto do Prato"> <p>ID Oferta: ${oferta.oferta_id}</p> <p>${oferta.nomeRestaurante}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
 
-        item.innerHTML = `<h3>${oferta.nome}</h3> <img class="PratoFoto" src="` + oferta.foto + `" alt="Foto do Prato"> <p>ID Oferta: ${oferta.oferta_id}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
-        item.appendChild(div);
-        item.appendChild(slider);
+            item.appendChild(div);
+            item.appendChild(slider);
+            item.appendChild(button);
+            
+        }
 
-
-        item.appendChild(button);
+        if (!oferta.nomeRestaurante) {
+            fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
+                oferta.nomeRestaurante = (dados.result.nome || "");
+                aux();
+            }, "GET")
+        } else {
+            aux();
+        }
 
     });
 }
@@ -193,21 +214,15 @@ function showOfertas(ofertas) {
 //Reservar Oferta
 function reservarOferta(oferta_id, unidades, nome) {
     if (id_Cliente !== -1) {
-        var xhttp = new XMLHttpRequest();
-        xhttp.onreadystatechange = function () {
-            if (this.readyState === 4 && this.status === 200) {
-                let res = JSON.parse(this.responseText);
-                console.log("reservarOferta(" + oferta_id + "," + unidades + "," + nome + ")");
-                if (res.status === "ok") {
+        fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/reserve", function (dados) {
+                
+                if (dados.status === "ok") {
                     document.getElementById("show").innerHTML = "A oferta para " + unidades + " do prato " + nome + "  foi reservada com sucesso!";
                 } else {
-                    alert("Ocorreu um erro! (" + res.status + ")");
+                    alert("Ocorreu um erro! (" + dados.status + ")");
                 }
-            }
-        };
-        xhttp.open("POST", "https://magno.di.uevora.pt/tweb/t1/oferta/reserve", true);
-        xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhttp.send("oferta_id=" + oferta_id + "&unidades=" + unidades + "&cliente_id=" + id_Cliente);
+            
+    }, "POST", "oferta_id=" + oferta_id + "&unidades=" + unidades + "&cliente_id=" + id_Cliente);
     } else {
         alert("Selecione um Cliente antes de Reservar.")
     }
@@ -232,7 +247,8 @@ function filtrosListas() {
         const listaFiltrada = ofertasL.filter(o => {
             const nomeO = (o.nome || "").toLowerCase();
             const idRest = String(o.restaurante_id || "");
-            return nomeO.includes(texto) || idRest.includes(texto);
+            const nomeRest = (o.nomeRestaurante || "").toLowerCase();
+            return nomeO.includes(texto) || idRest.includes(texto) || nomeRest.includes(texto);
         });
         showOfertas(listaFiltrada);
     }
