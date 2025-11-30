@@ -6,31 +6,126 @@
 
     <title>Salvar Comida – v1.0 web (Admin)</title>
 
-    <link href="style.css" rel="stylesheet">
+    <link href="styleAdm.css" rel="stylesheet">
+    <link rel="stylesheet " href="https://unpkg.com/boxicons@latest/css/boxicons.min.css ">
+    <link rel="stylesheet " href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css ">
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
+
     <script src="fetchDados.js"></script>
     <script src="scriptAdmin.js"></script>
 
 </head>
 <body>
-<header>
-    <img alt="Simbolo da UE" id="UEHeader" src="imagens/logo_horizontal.png">
-    <h1>Salvar Comida
-        <button class="headerBtn" id="clientePag" onclick="window.location.href = 'client.html'">Cliente</button>
-        <button class="headerBtn" id="resPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
-        <button class="headerBtn" id="selectedPag" onclick="window.location.href = 'admin.html'">Administrador</button>
-    </h1>
-</header>
-<h2>Opções</h2>
-<div class="controls">
-    <button id="btn-load-restaurants" onclick="listarRestaurantes(0,0)">Listar Restaurantes</button>
-    <button id="btn-load-clients" onclick="listarClientes(0,0)">Listar Clientes</button>
-    <button id="btn-load-offers" onclick="listarOfertas(0,0)">Listar Ofertas</button>
+<div class="container">
+    <!-- Menu de Navegação -->
+    <div class="left_sidebar">
 
-    <input disabled id="filter-input" placeholder="Filtrar..." type="text">
+        <!-- Quando o menu fica pequeno, para fechar a sidebar-->
+        <div class="close_hamburger_btn">
+            <i class='bx bx-x-circle'></i>
+        </div>
+
+        <!-- Logo é um Button -->
+        <div class="logo ">
+            <h2><a id="Principal" href="landingPage.html">Salvar Comida</a></h2>
+        </div>
+
+        <!-- Itens do menu -->
+        <div class="menu_items ">
+        </div>
+
+    </div>
+
+    <!-- Parte Central -->
+    <div class="main_content">
+        <!-- Quando o menu fica pequeno-->
+        <div class="left_right_sidebar_opener">
+            <!-- Minimiza em um botão a sidebar do lado esquerdo-->
+            <div class="hamburger">
+                <i class='bx bx-menu'></i>
+            </div>
+
+            <!-- Info de X fica Mostar Info-->
+            <div class="info">
+                <div class="info_name">
+                    <p>Mostrar Info</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Barra de cima-->
+        <div class="main_navbar">
+
+        </div>
+
+
+        <!-- Abaixo da Barra temos o Nome DataBase, e Filtros -->
+        <!-- Provávelmente vou passar a barra de pesquisa para aqui-->
+        <div class="menu_item_name_and_filter ">
+            <!-- Nome -->
+            <div class="menu_item_name">
+                <h2>Listar</h2>
+            </div>
+            <!-- Butão filtro-->
+            <div class="filter">
+                    <div class="search_box">
+                        <i class='bx bx-search-alt-2'></i> <input id="filter-input" type="text" placeholder="Selecione primeiro uma lista...">
+                    </div>
+                    <p class="filter_btn"> Filtrar</p>
+                    <p class="close_filter_btn"> Fechar</p>
+                    <!-- Contém o menu de pesquisa -->
+            </div>
+        </div>
+
+
+        <!-- Abas da DataBase -->
+        <!-- Meter aqui os 3 tipos-->
+        <div class="tabs">
+            <div class="tab_name">
+                <p onclick="listarRestaurantes(0,0)">Restaurantes</p>
+            </div>
+            <div class="tab_name">
+                <p onclick="listarClientes(0,0)">Clientes</p>
+            </div>
+            <div class="tab_name">
+                <p onclick="listarOfertas(0,0)">Ofertas</p>
+            </div>
+        </div>
+
+        <!-- Tabela SQL -->
+
+        <div id="table">
+            Selecione uma lista...
+        </div>
+
+        <div id="controls"></div>
+
+
+    </div>
+
+    <!-- Parte da Direita -->
+    <div class="right_sidebar ">
+
+        <!-- Parte do User -->
+        <div class="notification_and_name ">
+            <!-- Fecha a sideBar se o menu for pequno -->
+            <div class="close_btn ">
+                <i class='bx bx-x-circle'></i>
+            </div>
+            <!--User Remover Isto?-->
+            <p>Informação</p>
+        </div>
+
+        <!-- Info do Profile Selected na DataBase -->
+        <div class="profile ">
+
+            Selecione uma Lista e um das Entidades...
+
+        </div>
+    </div>
+
 </div>
-
-<div id="list-container"></div>
-<div id="controls"></div>
 </body>
 </html>
