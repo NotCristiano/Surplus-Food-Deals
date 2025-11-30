@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css?family=Barlow:400,500,700');
+
+:root {
+    --white: #F4F3F2; /*https://imgur.com/nRiLyvw*/
+    --black: #232323;
+    --gray: #8D8D8D;
+    --red: #971C31;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.5rem;
+    color: var(--black);
+    background-color: var(--white);
+    margin: 0;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--gray);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--black);
+}
+
+img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.logo img {
+    height: 4rem;
+    width: auto;
+}
+
+.menu-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+}
+
+.menu-links li a {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.menu-toggle {
+    font-weight: 500;
+    display: none;
+}
+
+.landing {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+    min-height: 80vh;
+}
+
+.landing-image img {
+    height: 55vh;
+    border-radius: 4px;
+}
+
+.landing-text h1 {
+    font-size: 6rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--black);
+    padding: 2rem 2rem 2rem 0;
+    display: inline-block;
+    text-align: right;
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+}
+
+.description {
+    font-size: 1.5rem;
+    grid-column: 2;
+}
+
+@media (max-width: 900px) {
+
+    .logo img {
+        height: 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 1.2rem;
+    }
+
+    .menu-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+
+    .menu-links.active {
+        display: flex;
+    }
+
+    .landing {
+        grid-template-columns: 1fr;
+        margin-top: 1rem;
+        padding: 0 1rem;
+        min-height: auto;
+    }
+
+    .landing-image {
+        order: 1;
+    }
+
+    .landing-image img {
+        height: 45vh;
+    }
+
+    .landing-text {
+        order: 2;
+    }
+
+    .landing-text h1 {
+        font-size: 2.5rem;
+        padding: 0;
+        text-align: left;
+    }
+
+    .description {
+        order: 3;
+        grid-column: 1;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+}

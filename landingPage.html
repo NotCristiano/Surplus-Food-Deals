@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Teste</title>
+    <link href="StyleLP.css" rel="stylesheet">
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Selecionar os elementos
+            const menuButton = document.querySelector('.menu-toggle');
+            const menuList = document.querySelector('.menu-links');
+
+            menuButton.addEventListener('click', (event) => {
+                event.preventDefault();
+
+                // Alterna a classe na lista
+                menuList.classList.toggle('active');
+            });
+        });
+    </script>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="https://www.uevora.pt/">
+        <img alt="Logo Salvar Comida" src="imagens/logo_horizontal.png">
+    </a>
+
+    <div class="menu-right">
+        <a class="menu-toggle" href="#">Menu</a>
+        <ul class="menu-links">
+            <li><a href="client.html">Cliente</a></li>
+            <li><a href="restaurante.html">Restaurante</a></li>
+            <li><a href="admin.html">Administrador</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="landing">
+    <div class="landing-text">
+        <h1><span class="underline">Salve Comida Hoje!</span></h1>
+    </div>
+
+    <div class="landing-image">
+        <img alt="Diversas Comidas" src="https://i.pinimg.com/1200x/54/01/11/54011192d84bdda594bf2bba0c1b0b6e.jpg">
+    </div>
+
+    <p class="description">Plataforma online da associação de restaurantes de Évora para divulgação de promoções de
+        última hora, para evitar o desperdício alimentar de refeições em fim de validade, com vantagem para produtores,
+        mas também para consumidores, que desse modo poderão obter produtos por uma fração do preço.</p>
+</main>
+
+</body>
+</html>
