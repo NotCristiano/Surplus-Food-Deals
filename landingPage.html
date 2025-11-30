@@ -3,21 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Teste</title>
+    <title>Landing Page</title>
     <link href="StyleLP.css" rel="stylesheet">
-
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
+    <script src="fetchDados.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Selecionar os elementos
             const menuButton = document.querySelector('.menu-toggle');
             const menuList = document.querySelector('.menu-links');
+            if (menuButton) {
+                menuButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    menuList.classList.toggle('active');
+                });
+            }
 
-            menuButton.addEventListener('click', (event) => {
-                event.preventDefault();
+            let paginaAtual = 1;
+            let ultimaPagina = 1;
 
-                // Alterna a classe na lista
-                menuList.classList.toggle('active');
-            });
+            const clientLink = document.getElementById('client-option');
+            const overlay = document.getElementById('popup-overlay');
+            const listContainer = document.getElementById('users-list-container');
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const pageInfo = document.getElementById('page-info');
+
+            if (clientLink) {
+                clientLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    overlay.style.display = 'flex';
+                    carregarClientes(1); // Carrega sempre a página 1 ao abrir
+                });
+            }
+
+            function carregarClientes(pagina) {
+                // Enviamos "page=X" para iterar
+                fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
+                    listContainer.innerHTML = "";
+                    paginaAtual = dados.page;
+                    ultimaPagina = dados.last_page;
+                    atualizarBotoes();
+
+                    const clientesL = dados.cliente_set;
+
+                    clientesL.forEach(cliente => {
+                        const card = document.createElement('div');
+                        card.className = 'user-card';
+                        card.innerHTML = `<span>${cliente.nome}</span> <small>(${cliente.username})</small>`;
+
+                        card.addEventListener('click', () => {
+                            // Guardar ou enviar client escolhido
+                            window.location.href = 'client.html';
+                        });
+
+                        listContainer.appendChild(card);
+                    });
+
+                }, "POST", "page=" + pagina);
+            }
+
+            function atualizarBotoes() {
+                pageInfo.textContent = `Página ${paginaAtual} de ${ultimaPagina}`;
+                btnPrev.disabled = (paginaAtual <= 1);
+                btnNext.disabled = (paginaAtual >= ultimaPagina);
+            }
+
+            // Listeners dos botões
+            if (btnPrev) {
+                btnPrev.addEventListener('click', () => {
+                    if (paginaAtual > 1) carregarClientes(paginaAtual - 1);
+                });
+            }
+            if (btnNext) {
+                btnNext.addEventListener('click', () => {
+                    if (paginaAtual < ultimaPagina) carregarClientes(paginaAtual + 1);
+                });
+            }
+
+            // Listener para fechar o popup ao clicar fora dele
+            if (overlay) {
+                overlay.addEventListener('click', (event) => {
+                    if (event.target === overlay) overlay.style.display = 'none';
+                });
+            }
         });
     </script>
 </head>
@@ -31,7 +99,7 @@
     <div class="menu-right">
         <a class="menu-toggle" href="#">Menu</a>
         <ul class="menu-links">
-            <li><a href="client.html">Cliente</a></li>
+            <li><a href="#" id="client-option">Cliente</a></li>
             <li><a href="restaurante.html">Restaurante</a></li>
             <li><a href="admin.html">Administrador</a></li>
         </ul>
@@ -51,6 +119,20 @@
         última hora, para evitar o desperdício alimentar de refeições em fim de validade, com vantagem para produtores,
         mas também para consumidores, que desse modo poderão obter produtos por uma fração do preço.</p>
 </main>
+
+<div class="popup-overlay" id="popup-overlay">
+    <div class="popup-content">
+        <h2>Escolha um Cliente</h2>
+
+        <div id="users-list-container"></div>
+
+        <div class="popup-footer">
+            <button class="nav-btn" id="btn-prev">←</button>
+            <span id="page-info">Página 1</span>
+            <button class="nav-btn" id="btn-next">→</button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

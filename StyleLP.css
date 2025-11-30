@@ -102,6 +102,84 @@ img {
     grid-column: 2;
 }
 
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: var(--white);
+    padding: 2rem;
+    width: 50vw;
+    height: 65vh;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-content h2 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 1rem;
+}
+
+#users-list-container {
+    overflow-y: auto;
+    margin: 1rem 0;
+    padding: 0.5rem;
+}
+
+.user-card {
+    padding: 1rem;
+    background-color: #eee;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-card:hover {
+    background-color: #ddd;
+    color: var(--red);
+    font-weight: bold;
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--red);
+    font-size: 2rem;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0.2rem 0.8rem;
+}
+
+.nav-btn:disabled {
+    color: var(--gray);
+    cursor: default;
+}
+
+#page-info {
+    font-size: 1.5rem;
+    color: var(--gray);
+}
+
 @media (max-width: 900px) {
 
     .logo img {
@@ -160,5 +238,10 @@ img {
         grid-column: 1;
         font-size: 1.1rem;
         margin: 0;
+    }
+
+    .popup-content {
+        width: 85vw;
+        height: 65vh;
     }
 }
