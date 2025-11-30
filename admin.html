@@ -8,7 +8,8 @@
 
     <link href="styleAdm.css" rel="stylesheet">
     <link rel="stylesheet " href="https://unpkg.com/boxicons@latest/css/boxicons.min.css ">
-    <link rel="stylesheet " href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css ">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
 
@@ -28,7 +29,14 @@
 
         <!-- Logo é um Button -->
         <div class="logo ">
-            <h2><a id="Principal" href="landingPage.html">Salvar Comida</a></h2>
+            <h2>Salvar Comida</h2>
+        </div>
+
+        <div class="menu_items ">
+            <div class="menu_item ">
+                <i class='bx bx-arrow-to-left'></i>
+                <a class="Other" href="landingPage.html">Voltar para a Página Inicial</a>
+            </div>
         </div>
 
         <!-- Itens do menu -->
@@ -71,7 +79,7 @@
             <!-- Butão filtro-->
             <div class="filter">
                     <div class="search_box">
-                        <i class='bx bx-search-alt-2'></i> <input id="filter-input" type="text" placeholder="Selecione primeiro uma lista...">
+                        <i class='bx bx-search-alt-2'></i> <input id="filter-input" type="text" placeholder="Selecione primeiro uma lista..." disabled ="disabled">
                     </div>
                     <p class="filter_btn"> Filtrar</p>
                     <p class="close_filter_btn"> Fechar</p>
@@ -83,14 +91,14 @@
         <!-- Abas da DataBase -->
         <!-- Meter aqui os 3 tipos-->
         <div class="tabs">
-            <div class="tab_name">
-                <p onclick="listarRestaurantes(0,0)">Restaurantes</p>
+            <div class="tab_name" onclick="listarRestaurantes(0,0)">
+                <p>Restaurantes</p>
             </div>
-            <div class="tab_name">
-                <p onclick="listarClientes(0,0)">Clientes</p>
+            <div class="tab_name" onclick="listarClientes(0,0)">
+                <p>Clientes</p>
             </div>
-            <div class="tab_name">
-                <p onclick="listarOfertas(0,0)">Ofertas</p>
+            <div class="tab_name" onclick="listarOfertas(0,0)">
+                <p>Ofertas</p>
             </div>
         </div>
 

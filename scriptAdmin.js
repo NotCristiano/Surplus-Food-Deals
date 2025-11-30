@@ -334,7 +334,7 @@ function showInfoO(id){
     const nome_Restaurante = document.createElement("div");
     nome_Restaurante.innerHTML = "<h4>Nome do Restaurante</h4><p>"+oferta.nomeRestaurante+"</p>";
     const unidades = document.createElement("div");
-    unidades.innerHTML = "<h4>Unidades</h4><p>"+oferta.unidades+"º</p>";
+    unidades.innerHTML = "<h4>Unidades</h4><p>"+oferta.unidades+"</p>";
     localizacao.appendChild(id_Restaurante);
     localizacao.appendChild(nome_Restaurante);
     localizacao.appendChild(unidades);
