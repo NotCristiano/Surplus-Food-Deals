@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Ofertas Disponíveis</title>
+    <link href="clientstyle.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
+    <script src="fetchDados.js"></script>
+    <script src="scriptClientTest.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="landingPage.html">Salve Comida Hoje!</a>
+    <div class="search-bar-container">
+        <input id="search-input" placeholder="Search..." type="text">
+    </div>
+    <div>
+        <span class="userDATA" id="currentUser"></span>
+        <span> - </span>
+        <span class="userDATA" id="currentID"></span>
+    </div>
+</div>
+
+<div class="container"></div>
+
+<div class="load-more-container">
+    <button id="load-more-btn">Mais Ofertas</button>
+</div>
+
+</body>
+</html>

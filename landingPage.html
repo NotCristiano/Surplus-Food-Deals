@@ -75,8 +75,7 @@
                         card.innerHTML = `<span>${cliente.nome}</span> <small>(${cliente.username})</small>`;
 
                         card.addEventListener('click', () => {
-                            // Guardar ou enviar client escolhido
-                            window.location.href = 'client.html';
+                            window.location.href = 'clientetest.html?username=' + cliente.username + '&nome=' + cliente.nome + '&id=' + cliente.cliente_id;
                         });
 
                         listContainer.appendChild(card);
@@ -101,8 +100,6 @@
                         card.innerHTML = `<span>${restaurante.nome}</span> <small>(${restaurante.restaurante_id})</small>`;
 
                         card.addEventListener('click', () => {
-                            // Guardar ou enviar client escolhido
-                            // Guardar ou enviar client escolhido
                             window.location.href = 'restaurante.html?id=' + restaurante.restaurante_id + '&nome=' + restaurante.nome;
                         });
 
@@ -224,7 +221,7 @@
         <a href="https://www.uevora.pt/"><img src="imagens/logo_vertical_branco.png" alt="Logo da Universidade de Évora"></a>
         <span>
             <p> Feito por:</p>
-            <p>Cristiano Casquarrinho e Laura Ribeiro</p>
+            <p>Cristiano Cascarrinho e Laura Ribeiro</p>
         </span>
         <span>
             <p>Contactos:</p>

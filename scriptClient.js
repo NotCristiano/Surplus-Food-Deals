@@ -64,8 +64,8 @@ function listarRestaurantes(pageAction, currentPage) {
                 //Mostrar os Restaurantes Disponíveis
                 addFiltro();
                 showRestaurantes(restaurantesL);
-                
-                //Introduzir botões de Páginas
+
+        // Introduzir botões de Páginas
                 let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
                 if(currentPage !== 0){
                     opPag = opPag + '<button onClick="listarRestaurantes(-1,'+ currentPage+')"> <- Go Back</button>';
