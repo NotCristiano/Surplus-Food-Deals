@@ -290,7 +290,7 @@ footer .footer{
         grid-template-columns: 1fr;
         margin-top: 1rem;
         padding: 0 1rem;
-        min-height: auto;
+        min-height: 100vh;
     }
 
     .landing-image {

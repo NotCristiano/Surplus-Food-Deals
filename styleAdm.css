@@ -46,6 +46,9 @@ footer .footer{
 
 /* Principal, onde as coisas ficam*/
 .container {
+    overflow: scroll;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
     background-color: var(--white);
     display: flex;
     height: 100vh;
@@ -346,6 +349,9 @@ footer .footer{
 /*----- Right SideBar -----*/
 
 .right_sidebar {
+    overflow: auto;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
     flex-basis: 20%;
     position: sticky;
     top: 0;
@@ -523,10 +529,9 @@ footer .footer{
     .left_sidebar .menu_items .menu_item {
         font-size: 16px;
     }
-    /*----- right_sidebar -----*/
+    /*----- aboutbar -----*/
     .right_sidebar {
         transform: translateX(150%);
-        overflow: hidden;
         z-index: 100;
         position: fixed;
         top: 0;
@@ -534,6 +539,9 @@ footer .footer{
         background-color: var(--white);
         width: 100%;
         height: 100%;
+        overflow: scroll;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
     }
     .right_sidebar .profile {
         gap: 25px;
@@ -658,7 +666,6 @@ footer .footer{
     /*----- right_sidebar -----*/
     .right_sidebar {
         transform: translateX(150%);
-        overflow: hidden;
         z-index: 100;
         position: fixed;
         top: 0;
@@ -667,6 +674,8 @@ footer .footer{
         width: 100%;
         height: 100%;
         overflow: scroll;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
     }
     .right_sidebar .profile {
         gap: 25px;
@@ -793,7 +802,6 @@ footer .footer{
     /*----- right_sidebar -----*/
     .right_sidebar {
         transform: translateX(150%);
-        overflow: hidden;
         z-index: 100;
         position: fixed;
         top: 0;
@@ -802,6 +810,8 @@ footer .footer{
         width: 100%;
         height: 100%;
         overflow: scroll;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
     }
     .right_sidebar .profile {
         gap: 25px;
