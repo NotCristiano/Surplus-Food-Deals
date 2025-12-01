@@ -18,15 +18,30 @@
                 });
             }
 
-            let paginaAtual = 1;
-            let ultimaPagina = 1;
+            let paginaAtualC = 1;
+            let ultimaPaginaC = 1;
+
+            let paginaAtualR = 1;
+            let ultimaPaginaR = 1;
 
             const clientLink = document.getElementById('client-option');
+            const restauranteLink = document.getElementById('restaurante-option');
+
+            //Clientes
+
             const overlay = document.getElementById('popup-overlay');
             const listContainer = document.getElementById('users-list-container');
             const btnPrev = document.getElementById('btn-prev');
             const btnNext = document.getElementById('btn-next');
             const pageInfo = document.getElementById('page-info');
+
+            //Restaurantes
+
+            const overlay2 = document.getElementById('popup-overlay2');
+            const restContainer = document.getElementById('restaurantes-list-container');
+            const btnPrev2 = document.getElementById('btn-prev2');
+            const btnNext2 = document.getElementById('btn-next2');
+            const pageInfo2 = document.getElementById('page-info2');
 
             if (clientLink) {
                 clientLink.addEventListener('click', (event) => {
@@ -36,12 +51,20 @@
                 });
             }
 
+            if (restauranteLink) {
+                restauranteLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    overlay2.style.display = 'flex';
+                    carregarRestaurantes(1); // Carrega sempre a página 1 ao abrir
+                });
+            }
+
             function carregarClientes(pagina) {
                 // Enviamos "page=X" para iterar
                 fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
                     listContainer.innerHTML = "";
-                    paginaAtual = dados.page;
-                    ultimaPagina = dados.last_page;
+                    paginaAtualC = dados.page;
+                    ultimaPaginaC = dados.last_page;
                     atualizarBotoes();
 
                     const clientesL = dados.cliente_set;
@@ -62,21 +85,66 @@
                 }, "POST", "page=" + pagina);
             }
 
+            function carregarRestaurantes(pagina) {
+                // Enviamos "page=X" para iterar
+                fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
+                    restContainer.innerHTML = "";
+                    paginaAtualR = dados.page;
+                    ultimaPaginaR = dados.last_page;
+                    atualizarBotoesR();
+
+                    const restauranteL = dados.restaurante_set;
+
+                    restauranteL.forEach(restaurante => {
+                        const card = document.createElement('div');
+                        card.className = 'res-card';
+                        card.innerHTML = `<span>${restaurante.nome}</span> <small>(${restaurante.restaurante_id})</small>`;
+
+                        card.addEventListener('click', () => {
+                            // Guardar ou enviar client escolhido
+                            // Guardar ou enviar client escolhido
+                            window.location.href = 'restaurante.html?id=' + restaurante.restaurante_id + '&nome=' + restaurante.nome;
+                        });
+
+                        restContainer.appendChild(card);
+                    });
+
+                }, "POST", "page=" + pagina);
+            }
+
             function atualizarBotoes() {
-                pageInfo.textContent = `Página ${paginaAtual} de ${ultimaPagina}`;
-                btnPrev.disabled = (paginaAtual <= 1);
-                btnNext.disabled = (paginaAtual >= ultimaPagina);
+                pageInfo.textContent = `Página ${paginaAtualC} de ${ultimaPaginaC}`;
+                btnPrev.disabled = (paginaAtualC <= 1);
+                btnNext.disabled = (paginaAtualC >= ultimaPaginaC);
+            }
+
+            function atualizarBotoesR() {
+                pageInfo2.textContent = `Página ${paginaAtualR} de ${ultimaPaginaR}`;
+                btnPrev2.disabled = (paginaAtualR <= 1);
+                btnNext2.disabled = (paginaAtualR >= ultimaPaginaR);
             }
 
             // Listeners dos botões
             if (btnPrev) {
                 btnPrev.addEventListener('click', () => {
-                    if (paginaAtual > 1) carregarClientes(paginaAtual - 1);
+                    if (paginaAtualC > 1) carregarClientes(paginaAtualC - 1);
                 });
             }
             if (btnNext) {
                 btnNext.addEventListener('click', () => {
-                    if (paginaAtual < ultimaPagina) carregarClientes(paginaAtual + 1);
+                    if (paginaAtualC < ultimaPaginaC) carregarClientes(paginaAtualC + 1);
+                });
+            }
+
+            // Listeners dos botões, para Restaurantes
+            if (btnPrev2) {
+                btnPrev2.addEventListener('click', () => {
+                    if (paginaAtualR > 1) carregarRestaurantes(paginaAtualR - 1);
+                });
+            }
+            if (btnNext2) {
+                btnNext2.addEventListener('click', () => {
+                    if (paginaAtualR < ultimaPaginaR) carregarRestaurantes(paginaAtualR + 1);
                 });
             }
 
@@ -84,6 +152,13 @@
             if (overlay) {
                 overlay.addEventListener('click', (event) => {
                     if (event.target === overlay) overlay.style.display = 'none';
+                });
+            }
+
+            // Listener para fechar o popup ao clicar fora dele, para os Restaurantes
+            if (overlay2) {
+                overlay2.addEventListener('click', (event) => {
+                    if (event.target === overlay2) overlay2.style.display = 'none';
                 });
             }
         });
@@ -100,7 +175,7 @@
         <a class="menu-toggle" href="#">Menu</a>
         <ul class="menu-links">
             <li><a href="#" id="client-option">Cliente</a></li>
-            <li><a href="restaurante.html">Restaurante</a></li>
+            <li><a href="#" id="restaurante-option">Restaurante</a></li>
             <li><a href="admin.html">Administrador</a></li>
         </ul>
     </div>
@@ -123,13 +198,23 @@
 <div class="popup-overlay" id="popup-overlay">
     <div class="popup-content">
         <h2>Escolha um Cliente</h2>
-
         <div id="users-list-container"></div>
-
         <div class="popup-footer">
             <button class="nav-btn" id="btn-prev">←</button>
             <span id="page-info">Página 1</span>
             <button class="nav-btn" id="btn-next">→</button>
+        </div>
+    </div>
+</div>
+
+<div class="popup-overlay" id="popup-overlay2">
+    <div class="popup-content">
+        <h2>Escolha um Restaurante</h2>
+        <div id="restaurantes-list-container"></div>
+        <div class="popup-footer">
+            <button class="nav-btn" id="btn-prev2">←</button>
+            <span id="page-info2">Página 1</span>
+            <button class="nav-btn" id="btn-next2">→</button>
         </div>
     </div>
 </div>

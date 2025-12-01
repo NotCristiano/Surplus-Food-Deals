@@ -6,25 +6,65 @@
 
     <title>Salvar Comida – v1.0 web (Restaurante)</title>
 
-    <link href="style.css" rel="stylesheet">
+    <link href="styleRes.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
     <script src="scriptRestaurante.js"></script>
     <script src="fetchDados.js"></script>
 </head>
 <body>
-<header>
-    <img alt="Simbolo da UE" src = "imagens/logo_horizontal.png" id="UEHeader">
-    <h1> Salvar Comida
-        <button class="headerBtn" id="clientePag" onclick="window.location.href = 'client.html'">Cliente</button>
-        <button class="headerBtn" id="selectedPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
-        <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
-    </h1>
-</header>
-<h2> Opções
-    <p id="RestauranteAtual"> Nenhum Restaurante Selecionado</p>
-</h2>
-<button class="restauranteOp" onclick="selectRestauranteShow(0,0)">Selecionar Restaurante</button>
-<button class="restauranteOp" onclick="addOferta()">Adicionar Oferta</button>
-<div id="show"></div>
+
+<div class="header">
+    <a href="landingPage.html" class="logo">Salvar Comida</a>
+    <div class="header-right">
+        <div class="res_Selecionado">
+            Nenhum Restaurante Selecionado...
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <form class="form-container" action="https://magno.di.uevora.pt/tweb/t1/oferta/insert" method="POST">
+        <input id="res_id" type='hidden' name='restaurante_id' value="1" />
+        <h1>Adicionar Oferta</h1>
+        <div class="form-group">
+            <label class="form-label" for="nome">Nome da Oferta</label>
+            <input id="nome" class="form-input" type='text' name='nome'/>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="foto"> Imagem </label>
+            <input id="foto" class="form-input" type='url' name='foto'/>
+            <p>Por favor, insira um URL para a Imagem</p>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="descricao">Descrição</label>
+            <textarea id="descricao" class="form-textarea" type='text' name='descricao'></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="unidades" >Unidades</label>
+            <input id="unidades" class="form-input" type="number" name='unidades' min="1"/>
+            <p>Apenas números são válidos</p>
+        </div>
+        <div class="form-buttons">
+            <button class="form-button form-button-primary" type="submit">Enviar</button>
+            <button class="form-button" type="reset">Limpar</button>
+        </div>
+    </form>
+</div>
+
+<footer>
+    <div class="footer">
+        <a href="https://www.uevora.pt/"><img src="imagens/logo_vertical_branco.png" alt="Logo da Universidade de Évora"></a>
+        <span>
+            <p> Feito por:</p>
+            <p>Cristiano Casquarrinho e Laura Ribeiro</p>
+        </span>
+        <span>
+            <p>Contactos:</p>
+            <p>l58191@alunos.evora.pt</p>
+            <p>l58191@alunos.evora.pt</p>
+        </span>
+    </div>
+</footer>
 </body>
 </html>
