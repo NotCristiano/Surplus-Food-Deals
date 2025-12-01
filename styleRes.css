@@ -363,10 +363,3 @@ footer .footer{
         width: 100%;
     }
 }
-
-/* Browser Compatibility Notes */
-/*
- * - Custom checkbox/radio styles may require fallbacks for IE11
- * - CSS variables used here are supported in all modern browsers
- * - For older browsers, consider using autoprefixer or similar tools
- */
