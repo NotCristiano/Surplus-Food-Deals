@@ -1,6 +1,5 @@
 let paginaAtual = 1;
 let ultimaPagina = 1;
-let ofertasL = [];
 
 document.addEventListener("DOMContentLoaded", () => {
     // Carregar os dados do utilizador atual
@@ -15,20 +14,24 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const searchInput = document.getElementById('search-input');
-    if (searchInput) {
-        searchInput.addEventListener('input', aplicarFiltro);
-    }
-
-    carregarOfertas(1, userID);
-
     document.getElementById("currentUser").innerHTML = userName;
     document.getElementById("currentID").innerHTML = userUsername;
 
-    const btnLoadMore = document.getElementById('load-more-btn');
-    btnLoadMore.addEventListener('click', function () {
+    carregarOfertas(1, userID);
+
+    // 4. Configurar Botões de Navegação (Spans)
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    btnPrev.addEventListener('click', () => {
+        if (paginaAtual > 1) {
+            carregarOfertas(paginaAtual - 1, userID);
+        }
+    });
+
+    btnNext.addEventListener('click', () => {
         if (paginaAtual < ultimaPagina) {
-            carregarOfertas(paginaAtual + 1);
+            carregarOfertas(paginaAtual + 1, userID);
         }
     });
 });
@@ -36,18 +39,16 @@ document.addEventListener("DOMContentLoaded", () => {
 function carregarOfertas(pagina, clienteID) {
     // Enviamos "page=X" para iterar
     const listContainer = document.querySelector('.container');
-    const btnLoadMore = document.getElementById('load-more-btn');
 
     fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
 
-        // Para garantir
-        if (pagina === 1) {
-            listContainer.innerHTML = "";
-        }
+        listContainer.innerHTML = "";
 
         paginaAtual = dados.page;
         ultimaPagina = dados.last_page;
         const ofertaL = dados.oferta_set;
+
+        atualizarBotoesNavegacao();
 
         ofertaL.forEach(oferta => {
             const card = document.createElement('div');
@@ -143,13 +144,31 @@ function carregarOfertas(pagina, clienteID) {
                 auxCard(oferta.nomeRestaurante);
             }
         });
-
-        // Se já estamos na última página, escondemos o botão
-        if (paginaAtual >= ultimaPagina) {
-            btnLoadMore.style.display = 'none';
-        }
-
     }, "POST", "page=" + pagina);
+}
+
+// Para controlar o estado dos botões (desativado, ativo)
+function atualizarBotoesNavegacao() {
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const pageInfo = document.getElementById('page-info');
+
+    // Texto do meio
+    pageInfo.innerText = `Página ${paginaAtual} de ${ultimaPagina}`;
+
+    // Lógica ANTERIOR
+    if (paginaAtual <= 1) {
+        btnPrev.classList.add('disabled');
+    } else {
+        btnPrev.classList.remove('disabled');
+    }
+
+    // Lógica PRÓXIMA
+    if (paginaAtual >= ultimaPagina) {
+        btnNext.classList.add('disabled'); // Fica desativado
+    } else {
+        btnNext.classList.remove('disabled'); // Fica ativo
+    }
 }
 
 function fazerReserva(ofertaId, qtd, clienteId, nomePrato) {
