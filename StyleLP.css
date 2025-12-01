@@ -37,6 +37,32 @@ img {
     display: block;
 }
 
+/* Footer */
+footer .footer{
+    background: var(--red);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+}
+
+.footer a {
+    width: 40%;
+}
+
+.footer img{
+    width: 30%;
+    height: auto;
+    margin: 0.5vw 5vw;
+}
+
+.footer span {
+    font-size: 14px;
+    padding: 0 5vw;
+    color: var(--white);
+}
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -180,7 +206,34 @@ img {
     color: var(--gray);
 }
 
+@media(min-width: 769px) and (max-width: 1200px) {
+
+    .footer a{
+        width: 30%;
+    }
+
+    .footer img{
+        width: 50%;
+    }
+
+    .footer span {
+        font-size: calc(0.6* 2.5vw);
+    }
+}
+
 @media (max-width: 900px) {
+
+    .footer a{
+        width: 30%;
+    }
+
+    .footer img{
+        width: 50%;
+    }
+
+    .footer span {
+        font-size: calc(0.6* 2.5vw);
+    }
 
     .logo img {
         height: 2rem;

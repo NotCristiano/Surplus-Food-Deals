@@ -17,6 +17,33 @@
     --red: #971C31;
 }
 
+/* Footer */
+footer .footer{
+    background: var(--red);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+}
+
+.footer a {
+    width: 40%;
+}
+
+.footer img{
+    width: 30%;
+    height: auto;
+    margin: 0.5vw 5vw;
+}
+
+.footer span {
+    font-size: 14px;
+    padding: 0 5vw;
+    color: var(--white);
+}
+
+
 /* Principal, onde as coisas ficam*/
 .container {
     background-color: var(--white);
@@ -452,6 +479,19 @@
 /*----- Media Query -----*/
 
 @media (max-width: 500px) {
+
+    .footer a{
+        width: 60%;
+    }
+
+    .footer img{
+        width: 80%;
+    }
+
+    .footer span{
+        font-size: 3vw;
+    }
+
     /*----- left_sidebar -----*/
     .left_sidebar {
         transform: translateX(-150%);
@@ -571,6 +611,19 @@
 }
 
 @media (min-width: 501px) and (max-width: 768px) {
+
+    .footer a{
+        width: 60%;
+    }
+
+    .footer img{
+        width: 80%;
+    }
+
+    .footer span{
+        font-size: 2vw;
+    }
+
     /*----- left_sidebar -----*/
     .left_sidebar {
         transform: translateX(-150%);
@@ -691,6 +744,21 @@
 }
 
 @media(min-width: 769px) and (max-width: 1200px) {
+
+    .footer a{
+        width: 30%;
+    }
+
+    .footer img{
+        width: 50%;
+    }
+
+    .footer span {
+        font-size: calc(0.6* 2.5vw);
+    }
+
+
+
     /*----- left_sidebar -----*/
     .left_sidebar {
         transform: translateX(-150%);
