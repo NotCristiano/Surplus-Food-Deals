@@ -1,7 +1,9 @@
 let paginaAtual = 1;
 let ultimaPagina = 1;
+
 let ofertasPagina = [];
 let restaurantesPagina = [];
+
 let currentUserID = null; // Fazemos globalmente
 
 let selectedList = "Oferta";
@@ -78,7 +80,6 @@ function carregarRestaurantes(pagina) {
         paginaAtualR = dados.page;
         ultimaPaginaR = dados.last_page;
         restaurantesPagina = dados.restaurante_set;
-
         atualizarBotoesNavegacaoR();
 
         mostrarRestaurantes(restaurantesPagina);
@@ -123,7 +124,6 @@ function carregarOfertas(pagina) {
         ofertasPagina = dados.oferta_set;
 
         atualizarBotoesNavegacao();
-
         mostrarOfertas(ofertasPagina);
     }, "POST", "page=" + pagina);
 }
@@ -264,7 +264,7 @@ function atualizarBotoesNavegacao() {
 
     const divbtn = document.getElementsByClassName('ofertas')[0];
 
-    if (divbtn.attributes.hidden === "hidden") {
+    if (divbtn.hasAttributes("hidden")) {
         divbtn.removeAttribute('hidden');
         const divbtnEsconder = document.getElementsByClassName('restaurantes')[0];
         divbtnEsconder.setAttribute('hidden', 'hidden');
