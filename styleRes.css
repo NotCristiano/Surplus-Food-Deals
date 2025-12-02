@@ -109,90 +109,6 @@ button, [type="button"], [type="reset"], [type="submit"] {
     resize: vertical;
 }
 
-/* Select Dropdown */
-.form-select {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 4L6 8L10 4' stroke='%234299e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    padding-right: 2.5rem;
-}
-
-/* Checkboxes and Radio Buttons Container */
-.form-check {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0.5rem;
-    cursor: pointer;
-}
-
-/* Custom Checkbox and Radio Styling */
-.form-check-input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.form-check-label {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    cursor: pointer;
-    padding-left: calc(1.25rem + 0.5rem);
-    color: var(--gray);
-}
-
-.form-check-label:before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 1.25rem;
-    height: 1.25rem;
-    background-color: #ffffff;
-    border: 1px solid var(--white);
-    transition: all 0.2s ease;
-}
-
-.form-check-input[type="checkbox"] + .form-check-label:before {
-    border-radius: 0.25rem;
-}
-
-.form-check-input[type="radio"] + .form-check-label:before {
-    border-radius: 50%;
-}
-
-.form-check-input:checked + .form-check-label:before {
-    background-color: var(--red);
-    border-color: var(--red);
-}
-
-.form-check-input[type="checkbox"]:checked + .form-check-label:after {
-    content: '';
-    position: absolute;
-    left: calc(1.25rem / 4);
-    top: 50%;
-    transform: translateY(-60%) rotate(45deg);
-    width: calc(1.25rem / 3);
-    height: calc(1.25rem / 2);
-    border-right: 2px solid var(--black);
-    border-bottom: 2px solid var(--black);
-}
-
-.form-check-input[type="radio"]:checked + .form-check-label:after {
-    content: '';
-    position: absolute;
-    left: calc(1.25rem / 4);
-    top: 50%;
-    transform: translateY(-50%);
-    width: calc(1.25rem / 2);
-    height: calc(1.25rem / 2);
-    border-radius: 50%;
-    background-color: var(--black);
-}
-
 /* Buttons */
 .form-button {
     background-color: var(--red);
@@ -298,42 +214,30 @@ footer .footer{
 
 /* Style the header with a grey background and some padding */
 .header {
-    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background-color: var(--red);
-    padding: 20px 10px;
+    color: var(--white);
+    padding: 1rem;
+    font-size: 1.5rem;
 }
 
 /* Style the header links */
 .header a {
-    float: left;
     color: var(--white);
-    text-align: center;
-    padding: 10px;
     text-decoration: none;
-    font-size: 18px;
-    line-height: 25px;
-    border-radius: 4px;
-}
-
-/* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
-.header a.logo {
-    font-size: 25px;
-    font-weight: bold;
+    margin: 0 15px;
 }
 
 /* Change the background color on mouse-over */
 .header a:hover {
-    border: 2px solid var(--white);
-    border-radius: 20px;
+    text-decoration: underline;
 }
 
 /* Float the link section to the right */
 .header-right {
-    font-size: 15px;
-    font-weight: bold;
-    padding: 10px 10px;
-    color: var(--white);
-    float: right;
+    display: inline-block;
 }
 
 /* Add media queries for responsiveness - when the screen is 500px wide or less, stack the links on top of each other */

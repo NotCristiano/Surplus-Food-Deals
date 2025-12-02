@@ -2,33 +2,64 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Salvar Comida – v1.0 web (Cliente)</title>
-
-    <link rel="stylesheet" href="style.css">
+    <link href="styleClient.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
     <script src="fetchDados.js"></script>
     <script src="scriptClient.js"></script>
 </head>
 <body>
-<header>
-    <img alt="Simbolo da UE" src = "imagens/logo_horizontal.png" id="UEHeader">
-    <h1> Salvar Comida
-        <button class="headerBtn" id="selectedPag" onclick="window.location.href = 'client.html'">Cliente</button>
-        <button class="headerBtn" id="resPag" onclick="window.location.href = 'restaurante.html'">Restaurante</button>
-        <button class="headerBtn" id="adminPag" onclick="window.location.href = 'admin.html'">Administrador</button>
-    </h1>
-</header>
-<h2> Opções
-    <p id="ClienteAtual">Nenhum Cliente Selecionado</p>
-</h2>
-<button class="clientOp" onclick="selectClienteShow(0, 0)">Selecionar Cliente</button>
-<button class="clientOp" onclick="listarOfertas(0,0)">Listar Ofertas</button>
-<button class="clientOp" onclick="listarRestaurantes(0,0)">Listar Restaurantes</button>
 
-<div id="show"></div>
+<div class="navbar">
+    <a href="landingPage.html">Salve Comida Hoje!</a>
+    <div class="search-bar-container">
+        <input id="search-input" placeholder="Filtrar..." type="text">
+    </div>
+    <div>
+        <span class="userDATA" id="currentUser"></span>
+        <span> - </span>
+        <span class="userDATA" id="currentID"></span>
+    </div>
+</div>
 
+<div class="option-btn-container">
+    <button class="option-btn" id="ofertas" onclick="carregarOfertas(1)"> Ver Ofertas</button>
+    <button class="option-btn" onclick="carregarRestaurantes(1)"> Ver Restaurantes</button>
+</div>
+
+<div class="container"></div>
+
+<div class="ofertas">
+    <div class="pagination-footer">
+        <span class="nav-text" id="btn-prev">Anterior</span>
+        <span id="page-info">Página 1</span>
+        <span class="nav-text" id="btn-next">Próxima</span>
+    </div>
+</div>
+
+<div class="restaurantes" hidden>
+    <div class="pagination-footer">
+        <span class="nav-text" id="btn-prev2">Anterior</span>
+        <span id="page-info2">Página 1</span>
+        <span class="nav-text" id="btn-next2">Próxima</span>
+    </div>
+</div>
+
+<footer>
+    <div class="footer">
+        <a href="https://www.uevora.pt/"><img src="imagens/logo_vertical_branco.png" alt="Logo da Universidade de Évora"></a>
+        <span>
+            <p> Feito por:</p>
+            <p>Cristiano Casquarrinho e Laura Ribeiro</p>
+        </span>
+        <span>
+            <p>Contactos:</p>
+            <p>l58191@alunos.evora.pt</p>
+            <p>l58191@alunos.evora.pt</p>
+        </span>
+    </div>
+</footer>
 
 </body>
 </html>

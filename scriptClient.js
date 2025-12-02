@@ -1,255 +1,332 @@
-//Id do CLiente Selecionado
-let id_Cliente = -1;
-//Lista de Ofertas e Restaurantes
-let clientesL = [];
-let ofertasL = [];
-let restaurantesL = [];
-//Qual lista foi selecionada
-let listaSelect = "";
+let paginaAtual = 1;
+let ultimaPagina = 1;
 
+let ofertasPagina = [];
+let restaurantesPagina = [];
 
-// Selecionar um cliente
-function selectClienteShow(pageAction, currentPage) {
+let currentUserID = null; // Fazemos globalmente
 
-    currentPage = pageAction+currentPage;
-    fetchDados("https://magno.di.uevora.pt/tweb/t1/cliente/list", function (dados) {
-        clientesL = dados.cliente_set;
-        console.log(dados);
-        currentPage = dados.page;
-        let form = document.createElement('form');
-        form.setAttribute('id', 'selectRes');
-        let field = '';
+let selectedList = "Oferta";
 
-        // Opções de Seleção de um cliente
-        let btnSubmit = "<button onclick='selectClienteAction()'>Selecionar Cliente</button>";
-        Object.keys(dados.cliente_set).forEach(key => {
-            field = field + "<input type='radio' name='op' value=\'" + dados.cliente_set[key].cliente_id + "\' > " + "Nome do Cliente: " + dados.cliente_set[key].nome + " Username: " + dados.cliente_set[key].username + "<br>";
-        })
+let paginaAtualR = 1;
+let ultimaPaginaR = 1;
 
-        // Introduzir as opções ao forms
-        form.innerHTML = field + btnSubmit;
-        //Introduzir botões de Páginas
-        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
-        if(currentPage !== 0){
-            opPag = opPag + '<button onClick="selectClienteShow(-1,'+ currentPage+')"> <- Go Back</button>';
+document.addEventListener("DOMContentLoaded", () => {
+    // Carregar os dados do utilizador atual
+    const url = new URL(window.location.href);
+    const userUsername = url.searchParams.get("username");
+    const userName = url.searchParams.get("nome");
+    const userID = url.searchParams.get("id");
+
+    if (!userUsername || !userName || !userID) {
+        alert("Acesso Inválido: Redirecionando para a página inicial.");
+        window.location.href = "landingPage.html";
+        return;
+    }
+
+    currentUserID = userID;
+    document.getElementById("currentUser").innerHTML = userName;
+    document.getElementById("currentID").innerHTML = userUsername;
+
+    carregarOfertas(1);
+
+    // Barra de Filtro
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('keyup', aplicarFiltro);
+    }
+
+    // botões de paginação
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    btnPrev.addEventListener('click', () => {
+        if (paginaAtual > 1) {
+            carregarOfertas(paginaAtual - 1);
         }
-        if(currentPage !== dados.last_page){
-            opPag = opPag + '<button onClick="selectClienteShow(1,'+ currentPage+')"> Next Page -></button>';
+    });
+
+    btnNext.addEventListener('click', () => {
+        if (paginaAtual < ultimaPagina) {
+            carregarOfertas(paginaAtual + 1);
         }
+    });
 
-        document.getElementById("show").innerHTML = form.outerHTML + opPag;
-    }, "POST", "page=" + currentPage);
-}
+    // Botões de paginação do Restaurante (Spans)
+    const btnPrev2 = document.getElementById('btn-prev2');
+    const btnNext2 = document.getElementById('btn-next2');
 
-// Ação de Seleção de um Cliente
-function selectClienteAction() {
+    btnPrev2.addEventListener('click', () => {
+        if (paginaAtualR > 1) {
+            carregarRestaurantes(paginaAtualR - 1);
+        }
+    });
 
-    // Atualizar o Id do Cliente Escolhido
-    let form = document.getElementById('selectRes');
-    id_Cliente = form.elements["op"].value;
+    btnNext2.addEventListener('click', () => {
+        if (paginaAtualR < ultimaPaginaR) {
+            carregarRestaurantes(paginaAtualR + 1);
+        }
+    });
+});
 
-    // Mostrar qual o cliente Escolhido (No Header por Exemplo)
-    document.getElementById("show").innerHTML = "Cliente escolhido é " + clientesL[id_Cliente - 9001].nome + " (ID)" + id_Cliente;
-    document.getElementById("ClienteAtual").innerHTML = "Cliente Selecionado ID " + id_Cliente;
 
-}
+function carregarRestaurantes(pagina) {
 
-// Listar Restaurantes (Dentro permitir filtros)
-function listarRestaurantes(pageAction, currentPage) {
-    currentPage = pageAction+currentPage;
+    selectedList = "Restaurantes";
+
     fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/list", function (dados) {
-        
-                listaSelect = "restaurantes";
-                restaurantesL = dados.restaurante_set;
-                //Mostrar os Restaurantes Disponíveis
-                addFiltro();
-                showRestaurantes(restaurantesL);
+        paginaAtualR = dados.page;
+        ultimaPaginaR = dados.last_page;
+        restaurantesPagina = dados.restaurante_set;
+        atualizarBotoesNavegacaoR();
 
-        // Introduzir botões de Páginas
-                let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
-                if(currentPage !== 0){
-                    opPag = opPag + '<button onClick="listarRestaurantes(-1,'+ currentPage+')"> <- Go Back</button>';
-                }
-                if(currentPage !== dados.last_page){
-                    opPag = opPag + '<button onClick="listarRestaurantes(1,'+ currentPage+')"> Next Page -></button>';
-                }
-                let div = document.createElement('div');
-                div.innerHTML = opPag;
-                document.getElementById("show").appendChild(div);
-            
-            
-    }, "POST", "page=" + currentPage);
+        mostrarRestaurantes(restaurantesPagina);
+    }, "POST", "page=" + pagina);
 }
 
-//Listar Ofertas (Permitir Filtros e Reserva de ofertas!)
-function listarOfertas(pageAction, currentPage) {
-    currentPage = pageAction+currentPage;
-    fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
-    
-                listaSelect = "ofertas";
-                ofertasL = dados.oferta_set;
-                //Mostrar as ofertas disponíveis
-                addFiltro();
-                showOfertas(ofertasL);
+function mostrarRestaurantes(lista) {
+    const listContainer = document.querySelector('.container');
+    listContainer.innerHTML = "";
 
-        //Introduzir botões de Páginas
-        let opPag = '<p>Página ' + currentPage + ' de '+ dados.last_page +'</p>';
-        if(currentPage !== 0){
-            opPag = opPag + '<button onClick="listarOfertas(-1,'+ currentPage+')"> <- Go Back</button>';
-        }
-        if(currentPage !== dados.last_page){
-            opPag = opPag + '<button onClick="listarOfertas(1,'+ currentPage+')"> Next Page -></button>';
-        }
-        let div = document.createElement('div');
-        div.innerHTML = opPag;
-        document.getElementById("show").appendChild(div);
-                
-    }, "POST", "page=" + currentPage);
-            
-}
+    lista.forEach(restaurante => {
+        const card = document.createElement('div');
+        card.className = 'res-card';
+        card.innerHTML = `
+                <div class="card-details">
+                    <div class="card-header">
+                        <h3>${restaurante.nome}</h3>
+                    </div>
+                    <p class="card-desc" style="font-weight: bold; color: var(--black)">ID do Restaurante ${restaurante.restaurante_id}</p>
+                    <div class="card-location">
+                        <h4>Localização</h4>
+                        <div class="card-location-group">
+                        <h5>Morada <p>${restaurante.localizacao.morada}</p></h5>
+                        <h5>Código Postal <p>${restaurante.localizacao.cod_postal}</p></h5>
+                        <h5>Latitude<p>${restaurante.localizacao.lat}º</p></h5>
+                        <h5>Altitude<p>${restaurante.localizacao.long}º</p></h5>
+                    </div>
+                    </div>
+                </div>`;
 
-function addFiltro() {
-    const info = document.createElement("p");
-    const filtro = document.createElement("input");
-    filtro.setAttribute("id", "filter-input");
-    if (listaSelect === "restaurantes") {
-        info.innerHTML = "Pesquisar Restaurantes: ";
-        filtro.setAttribute("placeholder", "Por Nome ou Morada...");
-    } else {
-        info.innerHTML = "Pesquisar Ofertas: ";
-        filtro.setAttribute("placeholder", "Por Nome ou ID do Restaurante...");
-    }
-    info.appendChild(filtro);
-
-    //Adicionar o Filtro à Lista de Resultados
-    document.getElementById("show").innerHTML = "";
-    document.getElementById("show").appendChild(info);
-    //Trigger quando o filtro é usado
-    document.getElementById("filter-input").addEventListener('input', () => filtrosListas());
-
-}
-
-//Mostrar Restaurantes
-function showRestaurantes(restaurantes) {
-    let lista;
-    if (document.getElementById("lista") === null) {
-        lista = document.createElement("div");
-        lista.setAttribute("id", "lista");
-        document.getElementById("show").appendChild(lista);
-    } else {
-        lista = document.getElementById("lista");
-        lista.innerHTML = "";
-    }
-
-    restaurantes.forEach(restaurante => {
-        const item = document.createElement("div");
-        item.className = "item-restaurant";
-        item.innerHTML = `<h3>${restaurante.nome}</h3> <p>ID: ${restaurante.restaurante_id}</p> <p>Morada: ${restaurante.localizacao.morada}</p>`;
-        lista.appendChild(item);
+        listContainer.appendChild(card);
     });
 }
 
-//Mostrar Ofertas (E permitir a reverva de uma)
-function showOfertas(ofertas) {
-    let lista;
-    if (document.getElementById("lista") === null) {
-        lista = document.createElement("div");
-        lista.setAttribute("id", "lista");
-        document.getElementById("show").appendChild(lista);
-    } 
-    else {
-        lista = document.getElementById("lista");
-        lista.innerHTML = "";
-    }
+function carregarOfertas(pagina) {
 
-    //Para cada oferta
-    ofertas.forEach(oferta => {
-        const item = document.createElement("div");
-        item.className = "item-oferta";
-        lista.appendChild(item);
+    selectedList = "Oferta";
 
-        //Escolha de quantas unidades quer reservar
-        const slider = document.createElement("input");
-        slider.setAttribute("type", "range");
-        slider.setAttribute("min", "1");
-        slider.setAttribute("max", oferta.unidades);
-        slider.setAttribute("id", "slider");
-        //Informação de quantos itens estão selecionados
-        const div = document.createElement("div");
-        div.setAttribute("id", "sliderContent");
-        div.innerHTML = "Quantidade de Unidades para Reservar: " + slider.value;
-        //Adicionar a reserva
-        const button = document.createElement("button");
-        let ofertaN = "\'" + oferta.nome + "\'";
-        button.setAttribute("onclick", "reservarOferta(" + oferta.oferta_id + "," + slider.value + "," + ofertaN + ")");
-        button.innerHTML = "Reservar";
-        //Quando é atualizado o valor do slider
-        slider.oninput = function () {
-            div.innerHTML = "Quantidade de Unidades para Reservar: " + slider.value
-            button.setAttribute("onclick", "reservarOferta(" + oferta.oferta_id + "," + slider.value + "," + ofertaN + ")");
+    fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
+        paginaAtual = dados.page;
+        ultimaPagina = dados.last_page;
+        ofertasPagina = dados.oferta_set;
+
+        atualizarBotoesNavegacao();
+        mostrarOfertas(ofertasPagina);
+    }, "POST", "page=" + pagina);
+}
+
+function mostrarOfertas(lista) {
+    const listContainer = document.querySelector('.container');
+    listContainer.innerHTML = "";
+
+    lista.forEach(oferta => {
+        const card = document.createElement('div');
+        card.className = 'oferta-card';
+
+        const auxCard = (nomeRestaurante) => {
+            const textLimit = 250;
+            const textoCompleto = oferta.descricao;
+            let textoParcial = textoCompleto;
+
+            if (textoCompleto.length > textLimit) {
+                textoParcial = textoCompleto.substring(0, textLimit) + "...";
+            }
+
+            card.innerHTML = `
+                <div class="card-image">
+                    <img alt="Foto do Prato" src="${oferta.foto}">
+                </div>
+                <div class="card-details">
+                    <div class="card-header">
+                        <h3>${oferta.nome}</h3>
+                        <span class="avaliable">• ${oferta.unidades} unid.</span>
+                    </div>
+                    <p class="card-desc" style="font-weight: bold; color: var(--black)">Restaurante ${nomeRestaurante}</p>
+                    <p class="card-desc desc-text">${textoParcial}</p>
+    
+                    <div class="card-footer">
+                        <span class="reservar-btn">Reservar</span>
+                        <span class="see-more">Ver Mais +</span>
+                    </div>
+                    <div class="reservation-ui" style="display: none;">
+                    <div style="margin-bottom: 10px;">
+                        <label>Quantidade: <span class="qtd-valor">1</span></label>
+                        <input type="range" class="qtd-slider" min="1" max="${oferta.unidades}" value="1" style="width: 100%;">
+                        </div>
+                        <button class="confirmar-btn">Confirmar</button>
+                    </div>
+                </div>`;
+
+            // Logica para ver mais
+            const descCard = card.querySelector('.desc-text');
+            const seeMoreBtn = card.querySelector('.see-more');
+
+            if (textoCompleto.length > textLimit) {
+                seeMoreBtn.addEventListener('click', function () {
+                    if (seeMoreBtn.textContent === 'Ver Mais +') {
+                        descCard.innerText = textoCompleto;
+                        seeMoreBtn.innerText = 'Ver Menos -';
+                    } else {
+                        descCard.innerText = textoParcial;
+                        seeMoreBtn.innerText = 'Ver Mais +';
+                    }
+                });
+            } else {
+                seeMoreBtn.style.display = 'none';
+            }
+
+            // Logica para reservar
+            const btnReservar = card.querySelector('.reservar-btn');
+            const reservationUI = card.querySelector('.reservation-ui');
+            const slider = card.querySelector('.qtd-slider');
+            const qtdValor = card.querySelector('.qtd-valor');
+            const btnConfirmar = card.querySelector('.confirmar-btn');
+
+            // Mostrar/Esconder Slider
+            btnReservar.addEventListener('click', () => {
+                if (reservationUI.style.display === "none") {
+                    reservationUI.style.display = "block";
+                    btnReservar.innerText = "cancelar";
+                    btnReservar.style.color = "var(--gray)";
+                } else {
+                    reservationUI.style.display = "none";
+                    btnReservar.innerText = "reservar";
+                    btnReservar.style.color = "";
+                }
+            });
+
+            slider.addEventListener('input', () => {
+                qtdValor.innerText = slider.value;
+            });
+
+            btnConfirmar.addEventListener('click', () => {
+                fazerReserva(oferta.oferta_id, slider.value, currentUserID, oferta.nome);
+            });
         };
 
-        const aux = () => {
-            
-            item.innerHTML = `<h3>${oferta.nome}</h3> <img class="PratoFoto" src="`+ oferta.foto + `" alt="Foto do Prato"> <p>ID Oferta: ${oferta.oferta_id}</p> <p>${oferta.nomeRestaurante}</p> <p>ID Restaurante: ${oferta.restaurante_id}</p> <p>Unidades: ${oferta.unidades}</p>`;
-
-            item.appendChild(div);
-            item.appendChild(slider);
-            item.appendChild(button);
-            
-        }
+        listContainer.appendChild(card);
 
         if (!oferta.nomeRestaurante) {
             fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
                 oferta.nomeRestaurante = (dados.result.nome || "");
-                aux();
+                auxCard(oferta.nomeRestaurante);
             }, "GET")
         } else {
-            aux();
+            auxCard(oferta.nomeRestaurante);
         }
-
     });
 }
 
-//Reservar Oferta
-function reservarOferta(oferta_id, unidades, nome) {
-    if (id_Cliente !== -1) {
-        fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/reserve", function (dados) {
-                
-                if (dados.status === "ok") {
-                    document.getElementById("show").innerHTML = "A oferta para " + unidades + " do prato " + nome + "  foi reservada com sucesso!";
-                } else {
-                    alert("Ocorreu um erro! (" + dados.status + ")");
-                }
-            
-    }, "POST", "oferta_id=" + oferta_id + "&unidades=" + unidades + "&cliente_id=" + id_Cliente);
-    } else {
-        alert("Selecione um Cliente antes de Reservar.")
-    }
+function aplicarFiltro() {
+    const texto = document.getElementById("search-input").value.toLowerCase();
 
+    let listaFiltrada = [];
+    if (selectedList === "Oferta") {
+        listaFiltrada = ofertasPagina.filter(oferta => {
+            const nomePrato = (oferta.nome || "").toLowerCase();
+            const nomeRest = (oferta.nomeRestaurante || "").toLowerCase();
+
+            // Pesquisa por Nome do Prato OU Nome do Restaurante
+            return nomePrato.includes(texto) || nomeRest.includes(texto);
+        });
+        mostrarOfertas(listaFiltrada);
+    }
+    if (selectedList === "Restaurantes") {
+        listaFiltrada = restaurantesPagina.filter(restaurante => {
+            const nomeRest = (restaurante.nome || "").toLowerCase();
+            const morada = (restaurante.localizacao.morada || "").toLowerCase();
+
+            // Pesquisa por Nome do Prato OU Nome do Restaurante
+            return nomeRest.includes(texto) || morada.includes(texto);
+        });
+        mostrarRestaurantes(listaFiltrada);
+    }
 }
 
-//Aplicação de filtros nas Listas, dependendo da Lista Observada
-function filtrosListas() {
-    // Standardize o input do utilizador
-    const inputCliente = document.getElementById("filter-input");
-    const texto = inputCliente.value.toLowerCase();
+// Para controlar o estado dos botões (desativado, ativo)
+function atualizarBotoesNavegacao() {
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const pageInfo = document.getElementById('page-info');
 
-    if (listaSelect === "restaurantes") {
-        const listaFiltrada = restaurantesL.filter(r => {
-            // Duvido que apareça algum restaurante sem algo, mas para garantir
-            const nome = (r.nome || "").toLowerCase();
-            const morada = (r.localizacao.morada || "").toLowerCase();
-            return nome.includes(texto) || morada.includes(texto);
-        });
-        showRestaurantes(listaFiltrada);
-    } else if (listaSelect === "ofertas") {
-        const listaFiltrada = ofertasL.filter(o => {
-            const nomeO = (o.nome || "").toLowerCase();
-            const idRest = String(o.restaurante_id || "");
-            const nomeRest = (o.nomeRestaurante || "").toLowerCase();
-            return nomeO.includes(texto) || idRest.includes(texto) || nomeRest.includes(texto);
-        });
-        showOfertas(listaFiltrada);
+    const divbtn = document.getElementsByClassName('ofertas')[0];
+
+    if (divbtn.hasAttributes("hidden")) {
+        divbtn.removeAttribute('hidden');
+        const divbtnEsconder = document.getElementsByClassName('restaurantes')[0];
+        divbtnEsconder.setAttribute('hidden', 'hidden');
+    }
+
+    // Texto do meio
+    pageInfo.innerText = `Página ${paginaAtual} de ${ultimaPagina}`;
+
+    // Lógica ANTERIOR
+    if (paginaAtual <= 1) {
+        btnPrev.classList.add('disabled');
+    } else {
+        btnPrev.classList.remove('disabled');
+    }
+
+    // Lógica PRÓXIMA
+    if (paginaAtual >= ultimaPagina) {
+        btnNext.classList.add('disabled'); // Fica desativado
+    } else {
+        btnNext.classList.remove('disabled'); // Fica ativo
+    }
+}
+
+function atualizarBotoesNavegacaoR() {
+    const btnPrev = document.getElementById('btn-prev2');
+    const btnNext = document.getElementById('btn-next2');
+    const pageInfo = document.getElementById('page-info2');
+
+    const divbtn = document.getElementsByClassName('restaurantes')[0];
+
+    if (divbtn.hasAttributes("hidden")) {
+        divbtn.removeAttribute('hidden');
+        const divbtnEsconder = document.getElementsByClassName('ofertas')[0];
+        divbtnEsconder.setAttribute('hidden', 'hidden');
+    }
+
+    // Texto do meio
+    pageInfo.innerText = `Página ${paginaAtualR} de ${ultimaPaginaR}`;
+
+    // Lógica ANTERIOR
+    if (paginaAtualR <= 1) {
+        btnPrev.classList.add('disabled');
+    } else {
+        btnPrev.classList.remove('disabled');
+    }
+
+    // Lógica PRÓXIMA
+    if (paginaAtualR >= ultimaPaginaR) {
+        btnNext.classList.add('disabled'); // Fica desativado
+    } else {
+        btnNext.classList.remove('disabled'); // Fica ativo
+    }
+}
+
+function fazerReserva(ofertaId, qtd, clienteId, nomePrato) {
+    if (confirm(`Tem a certeza que quer reservar ${qtd} unidade(s) de "${nomePrato}"?`)) {
+        const params = `oferta_id=${ofertaId}&unidades=${qtd}&cliente_id=${clienteId}`;
+
+        fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/reserve", function (dados) {
+            if (dados.status === "ok") {
+                alert("Reserva efetuada com sucesso!");
+            } else {
+                alert("Erro ao reservar: " + (dados.status));
+            }
+        }, "POST", params);
     }
 }

@@ -75,7 +75,7 @@
                         card.innerHTML = `<span>${cliente.nome}</span> <small>(${cliente.username})</small>`;
 
                         card.addEventListener('click', () => {
-                            window.location.href = 'clientetest.html?username=' + cliente.username + '&nome=' + cliente.nome + '&id=' + cliente.cliente_id;
+                            window.location.href = 'client.html?username=' + cliente.username + '&nome=' + cliente.nome + '&id=' + cliente.cliente_id;
                         });
 
                         listContainer.appendChild(card);

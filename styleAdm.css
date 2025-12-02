@@ -142,20 +142,6 @@ footer .footer{
     gap: 20px;
 }
 
-.main_content .main_navbar .dark_mode_icon i {
-    background: var(--red);
-    color: #000;
-    font-size: 18px;
-    padding: 10px;
-    margin-top: 15px;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-.main_content .main_navbar .dark_mode_icon .bx-sun {
-    display: none;
-}
-
 .main_content .left_right_sidebar_opener {
     font-size: 45px;
     cursor: pointer;
@@ -418,13 +404,6 @@ footer .footer{
     color: var(--gray);
 }
 
-.profile .contact_info {
-    display: flex;
-    gap: 30px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
 .profile .about {
     margin: 15px 0;
 }
@@ -452,40 +431,6 @@ footer .footer{
 
 .profile .other_info div {
     width: 120px;
-}
-
-.profile .student_from_same_class {
-    width: 300px;
-}
-
-.profile .student_from_same_class img {
-    width: 30px;
-    height: 30px;
-    object-fit: cover;
-    background-position: center;
-    margin-left: -8px;
-}
-
-.profile .student_from_same_class img:nth-child(1) {
-    margin-left: 0 !important;
-}
-
-.profile .student_from_same_class h4 {
-    font-weight: 600;
-    font-size: 14px;
-    margin: 10px 0;
-}
-
-.profile .student_same_class_img {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-}
-
-.profile .student_same_class_img span {
-    color: var(--red);
-    font-size: 14px;
-    margin-left: 12px;
 }
 
 

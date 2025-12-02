@@ -56,37 +56,6 @@ $(document).ready(function () {
     });
 });
 
-
-
-//DarkMode
-function darkMode() {
-    $("body").toggleClass("dark-mode");
-    $(".table tr:nth-child(even)").css({
-        color: "#000"
-    });
-    $(".table tr:nth-child(4)").css({
-        "background-color": "#5bb9c0",
-        color: "#fff"
-    });
-
-    $(".main_content .main_navbar .dark_mode_icon .bx-sun").click(function () {
-        $(this).css("display", "none");
-        $(".main_content .main_navbar .dark_mode_icon .bx-moon").css(
-            "display",
-            "block"
-        );
-    });
-
-    $(".main_content .main_navbar .dark_mode_icon .bx-moon").click(function () {
-        $(this).css("display", "none");
-        $(".main_content .main_navbar .dark_mode_icon .bx-sun").css(
-            "display",
-            "block"
-        );
-    });
-}
-
-
 let restaurantesAdmin = [];
 let clientesAdmin = [];
 let ofertasAdmin = [];
