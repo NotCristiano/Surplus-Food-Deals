@@ -36,8 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput.addEventListener('keyup', aplicarFiltro);
     }
 
-    carregarOfertas(1);
-
     // botões de paginação
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
@@ -54,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 4. Configurar Botões de Navegação do Restaurante (Spans)
+    // Botões de paginação do Restaurante (Spans)
     const btnPrev2 = document.getElementById('btn-prev2');
     const btnNext2 = document.getElementById('btn-next2');
 
@@ -87,13 +85,13 @@ function carregarRestaurantes(pagina) {
 }
 
 function mostrarRestaurantes(lista) {
-        const listContainer = document.querySelector('.container');
-        listContainer.innerHTML = "";
+    const listContainer = document.querySelector('.container');
+    listContainer.innerHTML = "";
 
-            lista.forEach(restaurante => {
-                const card = document.createElement('div');
-                card.className = 'res-card';
-                card.innerHTML = `
+    lista.forEach(restaurante => {
+        const card = document.createElement('div');
+        card.className = 'res-card';
+        card.innerHTML = `
                 <div class="card-details">
                     <div class="card-header">
                         <h3>${restaurante.nome}</h3>
@@ -110,8 +108,8 @@ function mostrarRestaurantes(lista) {
                     </div>
                 </div>`;
 
-                listContainer.appendChild(card);
-            });
+        listContainer.appendChild(card);
+    });
 }
 
 function carregarOfertas(pagina) {
@@ -217,7 +215,7 @@ function mostrarOfertas(lista) {
             });
         };
 
-            listContainer.appendChild(card);
+        listContainer.appendChild(card);
 
         if (!oferta.nomeRestaurante) {
             fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
@@ -244,7 +242,7 @@ function aplicarFiltro() {
         });
         mostrarOfertas(listaFiltrada);
     }
-    if(selectedList === "Restaurantes") {
+    if (selectedList === "Restaurantes") {
         listaFiltrada = restaurantesPagina.filter(restaurante => {
             const nomeRest = (restaurante.nome || "").toLowerCase();
             const morada = (restaurante.localizacao.morada || "").toLowerCase();

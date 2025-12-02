@@ -215,6 +215,32 @@ body {
     background-color: var(--red);
 }
 
+
+.option-btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.option-btn {
+    background-color: transparent;
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.option-btn:hover {
+    background-color: var(--red);
+    color: var(--white);
+}
+
 @media (max-width: 900px) {
     .navbar {
         flex-direction: column;
