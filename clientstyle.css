@@ -190,3 +190,24 @@ body {
 .confirmar-btn:hover {
     background-color: var(--red);
 }
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .search-bar-container input {
+        width: 65vw;
+    }
+
+    .card-image img {
+        height: 45vw;
+    }
+
+    .pagination-footer {
+        padding: 2rem;
+    }
+}
