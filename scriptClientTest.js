@@ -1,5 +1,7 @@
 let paginaAtual = 1;
 let ultimaPagina = 1;
+let ofertasPagina = [];
+let currentUserID = null; // Fazemos globalmente
 
 document.addEventListener("DOMContentLoaded", () => {
     // Carregar os dados do utilizador atual
@@ -14,12 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    currentUserID = userID;
     document.getElementById("currentUser").innerHTML = userName;
     document.getElementById("currentID").innerHTML = userUsername;
 
-    carregarOfertas(1, userID);
+    // Barra de Filtro
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('keyup', aplicarFiltro);
+    }
 
-    // 4. Configurar Botões de Navegação (Spans)
+    carregarOfertas(1);
+
+    // botões de paginação
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
 
@@ -36,32 +45,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-function carregarOfertas(pagina, clienteID) {
-    // Enviamos "page=X" para iterar
-    const listContainer = document.querySelector('.container');
-
+function carregarOfertas(pagina) {
     fetchDados("https://magno.di.uevora.pt/tweb/t1/oferta/list", function (dados) {
-
-        listContainer.innerHTML = "";
-
         paginaAtual = dados.page;
         ultimaPagina = dados.last_page;
-        const ofertaL = dados.oferta_set;
+        ofertasPagina = dados.oferta_set;
 
         atualizarBotoesNavegacao();
 
-        ofertaL.forEach(oferta => {
-            const card = document.createElement('div');
-            card.className = 'oferta-card';
-            const auxCard = (nomeRestaurante) => {
-                const textLimit = 250;
-                const textoCompleto = oferta.descricao;
-                let textoParcial = textoCompleto;
-                if (textoCompleto.length > textLimit) {
-                    textoParcial = textoCompleto.substring(0, textLimit) + "...";
-                }
+        mostrarOfertas(ofertasPagina);
+    }, "POST", "page=" + pagina);
+}
 
-                card.innerHTML = `
+function mostrarOfertas(lista) {
+    const listContainer = document.querySelector('.container');
+    listContainer.innerHTML = "";
+
+    lista.forEach(oferta => {
+        const card = document.createElement('div');
+        card.className = 'oferta-card';
+
+        const auxCard = (nomeRestaurante) => {
+            const textLimit = 250;
+            const textoCompleto = oferta.descricao;
+            let textoParcial = textoCompleto;
+
+            if (textoCompleto.length > textLimit) {
+                textoParcial = textoCompleto.substring(0, textLimit) + "...";
+            }
+
+            card.innerHTML = `
                 <div class="card-image">
                     <img alt="Foto do Prato" src="${oferta.foto}">
                 </div>
@@ -86,65 +99,78 @@ function carregarOfertas(pagina, clienteID) {
                     </div>
                 </div>`;
 
-                // Logica para ver mais
-                const descCard = card.querySelector('.desc-text');
-                const seeMoreBtn = card.querySelector('.see-more');
+            // Logica para ver mais
+            const descCard = card.querySelector('.desc-text');
+            const seeMoreBtn = card.querySelector('.see-more');
 
-                if (textoCompleto.length > textLimit) {
-                    seeMoreBtn.addEventListener('click', function () {
-                        if (seeMoreBtn.textContent === 'Ver Mais +') {
-                            descCard.innerText = textoCompleto;
-                            seeMoreBtn.innerText = 'Ver Menos -';
-                        } else {
-                            descCard.innerText = textoParcial;
-                            seeMoreBtn.innerText = 'Ver Mais +';
-                        }
-                    });
-                } else {
-                    seeMoreBtn.style.display = 'none';
-                }
-
-                // Logica para reservar
-                const btnReservar = card.querySelector('.reservar-btn');
-                const reservationUI = card.querySelector('.reservation-ui');
-                const slider = card.querySelector('.qtd-slider');
-                const qtdValor = card.querySelector('.qtd-valor');
-                const btnConfirmar = card.querySelector('.confirmar-btn');
-
-                // Mostrar/Esconder Slider
-                btnReservar.addEventListener('click', () => {
-                    if (reservationUI.style.display === "none") {
-                        reservationUI.style.display = "block";
-                        btnReservar.innerText = "CANCELAR";
-                        btnReservar.style.color = "var(--gray)";
+            if (textoCompleto.length > textLimit) {
+                seeMoreBtn.addEventListener('click', function () {
+                    if (seeMoreBtn.textContent === 'Ver Mais +') {
+                        descCard.innerText = textoCompleto;
+                        seeMoreBtn.innerText = 'Ver Menos -';
                     } else {
-                        reservationUI.style.display = "none";
-                        btnReservar.innerText = "RESERVAR";
-                        btnReservar.style.color = "";
+                        descCard.innerText = textoParcial;
+                        seeMoreBtn.innerText = 'Ver Mais +';
                     }
                 });
-
-                slider.addEventListener('input', () => {
-                    qtdValor.innerText = slider.value;
-                });
-
-                btnConfirmar.addEventListener('click', () => {
-                    fazerReserva(oferta.oferta_id, slider.value, clienteID, oferta.nome);
-                });
-            };
-
-            listContainer.appendChild(card);
-
-            if (!oferta.nomeRestaurante) {
-                fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
-                    oferta.nomeRestaurante = (dados.result.nome || "");
-                    auxCard(oferta.nomeRestaurante);
-                }, "GET")
             } else {
-                auxCard(oferta.nomeRestaurante);
+                seeMoreBtn.style.display = 'none';
             }
-        });
-    }, "POST", "page=" + pagina);
+
+            // Logica para reservar
+            const btnReservar = card.querySelector('.reservar-btn');
+            const reservationUI = card.querySelector('.reservation-ui');
+            const slider = card.querySelector('.qtd-slider');
+            const qtdValor = card.querySelector('.qtd-valor');
+            const btnConfirmar = card.querySelector('.confirmar-btn');
+
+            // Mostrar/Esconder Slider
+            btnReservar.addEventListener('click', () => {
+                if (reservationUI.style.display === "none") {
+                    reservationUI.style.display = "block";
+                    btnReservar.innerText = "cancelar";
+                    btnReservar.style.color = "var(--gray)";
+                } else {
+                    reservationUI.style.display = "none";
+                    btnReservar.innerText = "reservar";
+                    btnReservar.style.color = "";
+                }
+            });
+
+            slider.addEventListener('input', () => {
+                qtdValor.innerText = slider.value;
+            });
+
+            btnConfirmar.addEventListener('click', () => {
+                fazerReserva(oferta.oferta_id, slider.value, currentUserID, oferta.nome);
+            });
+        };
+
+        listContainer.appendChild(card);
+
+        if (!oferta.nomeRestaurante) {
+            fetchDados("https://magno.di.uevora.pt/tweb/t1/restaurante/get/" + oferta.restaurante_id, function (dados) {
+                oferta.nomeRestaurante = (dados.result.nome || "");
+                auxCard(oferta.nomeRestaurante);
+            }, "GET")
+        } else {
+            auxCard(oferta.nomeRestaurante);
+        }
+    });
+}
+
+function aplicarFiltro() {
+    const texto = document.getElementById("search-input").value.toLowerCase();
+
+    const listaFiltrada = ofertasPagina.filter(oferta => {
+        const nomePrato = (oferta.nome || "").toLowerCase();
+        const nomeRest = (oferta.nomeRestaurante || "").toLowerCase();
+
+        // Pesquisa por Nome do Prato OU Nome do Restaurante
+        return nomePrato.includes(texto) || nomeRest.includes(texto);
+    });
+
+    mostrarOfertas(listaFiltrada);
 }
 
 // Para controlar o estado dos botões (desativado, ativo)
@@ -156,14 +182,14 @@ function atualizarBotoesNavegacao() {
     // Texto do meio
     pageInfo.innerText = `Página ${paginaAtual} de ${ultimaPagina}`;
 
-    // Lógica ANTERIOR
+    // Lógica anterior
     if (paginaAtual <= 1) {
         btnPrev.classList.add('disabled');
     } else {
         btnPrev.classList.remove('disabled');
     }
 
-    // Lógica PRÓXIMA
+    // Lógica pŕoximo
     if (paginaAtual >= ultimaPagina) {
         btnNext.classList.add('disabled'); // Fica desativado
     } else {
